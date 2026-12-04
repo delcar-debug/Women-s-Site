@@ -913,6 +913,19 @@ SLIDES.push({ type:'qual-pair', duration:10000, eyebrow:'Postseason Herstory',
   titleA:'Regional Champions', rowsA:REGIONAL_CHAMPIONS, champA:true, noteA:'Girls regionals began in 2025.',
   titleB:'Fargo Nationals Qualifiers', rowsB:FARGO_QUALIFIERS });
 
+// Season openers graphic (full screen). Fri Dec 4 until 5am Sat Dec 5: shown alone.
+// 5am Sat Dec 5 until midnight (MS tournament day): alternates with the normal record board slides. Then the normal board returns.
+const SEASON_OPENER_SLIDE = { type:'poster', photo:'assets/images/season-opener-2026.png', bg:'#1a1a1a', duration:12000 };
+if (new Date() >= new Date('2026-12-04T00:00:00') && new Date() < new Date('2026-12-05T05:00:00')) {
+  document.documentElement.classList.add('vb-on');
+  document.documentElement.classList.add('poster-on');
+  SLIDES.length = 0;
+  SLIDES.push({ ...SEASON_OPENER_SLIDE, duration:600000 });
+} else if (new Date() >= new Date('2026-12-05T05:00:00') && new Date() < new Date('2026-12-06T00:00:00')) {
+  const regular = SLIDES.slice();
+  SLIDES.length = 0;
+  regular.forEach(sl => { SLIDES.push(sl); SLIDES.push(SEASON_OPENER_SLIDE); });
+}
 // First day of practice: Mon Nov 16, 2026 (all day), then the normal board returns
 if (new Date() >= new Date('2026-11-16T00:00:00') && new Date() < new Date('2026-11-17T00:00:00')) {
   document.documentElement.classList.add('vb-on');
@@ -1003,7 +1016,7 @@ function renderSlide(slide){
     }
 
     case 'poster': {
-      return `<div class="slide-inner tv-vb tv-poster"><img src="${slide.photo}" alt=""></div>`;
+      return `<div class="slide-inner tv-vb tv-poster"${slide.bg ? ` style="background:${slide.bg} !important"` : ''}><img src="${slide.photo}" alt=""></div>`;
     }
 
     case 'tryphoto': {
@@ -1188,6 +1201,8 @@ function showSlide(index){
   const incoming = showingA ? layerB : layerA;
   const outgoing = showingA ? layerA : layerB;
 
+  // Full-screen poster slides hide the logo / QR box; other slides show them
+  document.documentElement.classList.toggle('poster-on', slide.type === 'poster');
   incoming.innerHTML = renderSlide(slide);
   fitSlide(incoming);
   incoming.classList.add('active');
