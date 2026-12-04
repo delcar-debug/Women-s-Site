@@ -907,3 +907,13 @@ html,body{overflow-y:auto}
 .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
 .settings .field:first-child{grid-column:auto}
 .settings .field input[type=date],.settings .field input[type=time],.settings .field input[type=number]{min-width:0;width:100%;box-sizing:border-box}
+
+/* Coach Mode journal prompts (open/close) */
+#coachJournalBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#coachJournalBar[hidden]{display:none}
+#coachJournalBar .cj-item{flex:1 1 280px;background:#fff;border:1px solid #d9dee6;border-radius:10px;overflow:hidden}
+#coachJournalBar .cj-btn{width:100%;text-align:left;border:0;background:#f6e9ed;color:#6d1730;font-weight:800;font-size:.9rem;padding:8px 12px;cursor:pointer}
+#coachJournalBar .cj-arrow{display:inline-block;transition:transform .15s}
+#coachJournalBar .cj-item.open .cj-arrow{transform:rotate(90deg)}
+#coachJournalBar .cj-text{display:none;padding:10px 14px;font-size:1.35rem;line-height:1.3;font-weight:800;color:#19191d}
+#coachJournalBar .cj-item.open .cj-text{display:block}

@@ -1851,3 +1851,39 @@
     toggle();
   });
 })();
+
+/* Coach Mode: Start/End journal prompts you can open and close (closed by default; hidden if no prompt is entered). */
+(() => {
+  const top = document.querySelector('.dash-top');
+  if (!top || document.getElementById('coachJournalBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'coachJournalBar';
+  top.insertAdjacentElement('afterend', bar);
+  const items = [
+    { src: 'practiceJournal', label: 'Start Journal Prompt' },
+    { src: 'practiceJournalEnd', label: 'End Journal Prompt' }
+  ];
+  const open = new Set();
+  let last = null;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function sync() {
+    const vals = items.map(it => ((document.getElementById(it.src) || {}).value || '').trim());
+    const key = JSON.stringify([vals, [...open]]);
+    if (key === last) return;
+    last = key;
+    bar.innerHTML = items.map((it, i) => vals[i]
+      ? '<div class="cj-item' + (open.has(it.src) ? ' open' : '') + '"><button type="button" class="cj-btn" data-src="' + it.src + '" aria-expanded="' + open.has(it.src) + '"><span class="cj-arrow">&#9656;</span> ' + it.label + '</button><div class="cj-text">' + esc(vals[i]) + '</div></div>'
+      : '').join('');
+    bar.hidden = !vals.some(Boolean);
+  }
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.cj-btn');
+    if (!b) return;
+    const id = b.dataset.src;
+    if (open.has(id)) open.delete(id); else open.add(id);
+    sync();
+  });
+  document.addEventListener('input', e => { if (e.target && (e.target.id === 'practiceJournal' || e.target.id === 'practiceJournalEnd')) sync(); });
+  setInterval(sync, 1500);
+  sync();
+})();
