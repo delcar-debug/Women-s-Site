@@ -190,7 +190,7 @@ function restoreLiveState(){
 function renderTimer(){
   syncCurrentBlock();renderCoachPdfReminder();
   let b=state.blocks[state.currentIndex];
-  if(!b){stopPractice();return alert('Practice complete.')}
+  if(!b){endPractice();return}
   el.timerTitle.textContent=b.name;
   let n=state.blocks[state.currentIndex+1];
   if(n){

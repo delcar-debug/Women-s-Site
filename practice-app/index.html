@@ -719,6 +719,12 @@ function applyArchiveRefresh(){
     if (window.state) window.state.archives = Array.isArray(parsed) ? parsed : [];
   } catch (e) { /* ignore */ }
   if (typeof window.renderLibrary === 'function') window.renderLibrary();
+  // The practice-day dropdown on the team/plan view is built from the archives, so rebuild it
+  // whenever new archives arrive from the cloud (otherwise it keeps showing the old list).
+  try {
+    if (document.body.classList.contains('detached-tv') && typeof window.renderTeamBoard === 'function') window.renderTeamBoard();
+    else if (typeof window.populateTeamBoardDaySelect === 'function') window.populateTeamBoardDaySelect();
+  } catch (e) { console.warn('Team board refresh failed', e); }
 }
 
 function applyDrillQueueRefresh(){
