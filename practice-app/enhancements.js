@@ -1887,3 +1887,41 @@
   setInterval(sync, 1500);
   sync();
 })();
+
+/* End time field + auto practice length */
+(function () {
+  function init() {
+    const st = document.getElementById('startTime'), len = document.getElementById('practiceLength');
+    if (!st || !len || document.getElementById('endTime')) return;
+    const f = document.createElement('div');
+    f.className = 'field';
+    f.innerHTML = '<label for="endTime">End time</label><input id="endTime" type="time"/>';
+    st.closest('.field').after(f);
+    const en = f.querySelector('input');
+    const toMin = v => { const m = /^(\d{1,2}):(\d{2})/.exec(v || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+    const fmt = n => { n = ((n % 1440) + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); };
+    function fromLength() {
+      const s = toMin(st.value), l = Number(len.value);
+      if (s == null || !l) return;
+      const v = fmt(s + l);
+      if (en.value !== v) en.value = v;
+    }
+    function fromEnd() {
+      const s = toMin(st.value), e = toMin(en.value);
+      if (s == null || e == null) return;
+      let d = e - s; if (d <= 0) d += 1440;
+      if (Number(len.value) !== d) {
+        len.value = d;
+        len.dispatchEvent(new Event('input', { bubbles: true }));
+        len.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    en.addEventListener('input', fromEnd);
+    en.addEventListener('change', fromEnd);
+    st.addEventListener('input', fromLength);
+    len.addEventListener('input', fromLength);
+    setInterval(() => { if (document.activeElement !== en) fromLength(); }, 800);
+    fromLength();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
