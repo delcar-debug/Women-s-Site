@@ -562,6 +562,27 @@ html.vb-on body .tv-logo img{ filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)) !impo
 .tv-poster::after{ display:none !important; }
 .tv-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 html.poster-on .tv-logo, html.poster-on #tv-qr-box, html.poster-on #tv-countdown{ display:none !important; }
+/* Senior Night takeover */
+html.sn-on .tv-logo, html.sn-on #tv-qr-box, html.sn-on #tv-countdown{ display:none !important; }
+.tv-sn{ background:#120709 !important; }
+.tv-sn::after, .tv-sn-intro::after{ display:none !important; }
+.tv-sn .sn-bg{ position:absolute; inset:-40px; background-size:cover; background-position:center; filter:blur(34px) brightness(.45); transform:scale(1.1); }
+.tv-sn .sn-photo{ position:absolute; left:0; right:0; top:0; bottom:13%; width:100%; height:87%; object-fit:contain; }
+.tv-sn .sn-badge{ position:absolute; top:3.2%; left:2.5%; background:#a01a3c; color:#fff; font:900 3.4vmin/1 'Arial Black',Arial,sans-serif; letter-spacing:.14em; padding:1.6vmin 2.4vmin; border-radius:1vmin; text-transform:uppercase; box-shadow:0 .6vmin 2vmin rgba(0,0,0,.5); }
+.tv-sn .sn-bar{ position:absolute; left:0; right:0; bottom:0; height:13%; background:linear-gradient(90deg,#4a0a1c,#7a1230); border-top:.6vmin solid #f4a9c4; display:flex; align-items:center; justify-content:space-between; padding:0 3%; color:#fff; }
+.tv-sn .sn-name{ font:900 6.2vmin/1 'Arial Black',Arial,sans-serif; text-transform:uppercase; letter-spacing:.04em; }
+.tv-sn .sn-info{ text-align:right; font:700 3.3vmin/1.25 Arial,sans-serif; display:flex; align-items:center; gap:2vmin; }
+.tv-sn .sn-info img{ height:9vmin; width:9vmin; object-fit:contain; }
+.tv-sn-intro{ background:radial-gradient(circle at 50% 40%, #a01a3c 0%, #7a1230 50%, #3a0716 100%) !important; color:#fff; text-align:center; }
+.tv-sn-intro .sn-eyebrow{ font:900 4.4vmin/1 'Arial Black',Arial,sans-serif; letter-spacing:.3em; color:#f4a9c4; text-transform:uppercase; margin-bottom:2vmin; }
+.tv-sn-intro h1{ font:900 15vmin/.95 'Arial Black',Arial,sans-serif; text-transform:uppercase; margin:0 0 3vmin; }
+.tv-sn-intro .sn-logos{ display:flex; align-items:center; justify-content:center; gap:6vmin; margin-bottom:3vmin; }
+.tv-sn-intro .sn-logos img{ height:30vmin; width:30vmin; object-fit:contain; }
+.tv-sn-intro .sn-logos .sn-klf{ background:#fff; border-radius:50%; padding:1.4vmin; }
+.tv-sn-intro .sn-vs{ font:900 8vmin/1 'Arial Black',Arial,sans-serif; color:#f4a9c4; }
+.tv-sn-intro .sn-when{ font:800 6vmin/1.2 Arial,sans-serif; }
+.tv-sn-intro .sn-sub{ font:700 3.6vmin/1.3 Arial,sans-serif; color:#f4d6e0; margin-top:1.4vmin; }
+
 /* smaller framed photo + Brewers decorations (slides 2 and 4) */
 .tv-try.tight .tv-try-h1{ font-size:clamp(2.4rem,6vw,6.4rem); }
 .tv-try.tight .tv-try-frame{ top:9%; height:33vh; }
@@ -926,6 +947,26 @@ if (new Date() >= new Date('2026-12-04T00:00:00') && new Date() < new Date('2026
   SLIDES.length = 0;
   regular.forEach(sl => { SLIDES.push(sl); SLIDES.push(SEASON_OPENER_SLIDE); });
 }
+// Senior Night vs KLFYI: Thu Dec 17, 2026, 6:00 PM (home). Takeover all day Dec 17.
+if (new Date() >= new Date('2026-12-17T00:00:00') && new Date() < new Date('2026-12-18T00:00:00')) {
+  const snWhen = 'Today &middot; 6:00 PM &middot; Home';
+  const snInfo = 'Today &bull; 6:00 PM';
+  const P = f => 'assets/images/senior-night/' + f + '.jpg';
+  const intro = { type:'sn-intro', when:snWhen, duration:8000 };
+  const ph = (f, name) => ({ type:'sn-photo', photo:P(f), name:name, when:snInfo, duration:6000 });
+  const names = [['aini','Aini Anderson'],['avalee','Avalee Euler'],['celia','Celia Drogseth'],['ellie','Ellie Adam'],['kayleen','Kayleen Bazan'],['kaytlynn','Kaytlynn Lambries'],['kenzie','Kenzie Rothfahn'],['maddie','Maddie Pierce']];
+  const SN = [];
+  const grp = (n) => ph('group-' + n, 'Our Seniors');
+  SN.push(intro, grp(1));
+  names.forEach(n => SN.push(ph(n[0] + '-1', n[1])));
+  SN.push(intro, grp(2), grp(5));
+  names.forEach(n => SN.push(ph(n[0] + '-2', n[1])));
+  SN.push(intro, grp(4), grp(6), grp(7), grp(3));
+  document.documentElement.classList.add('vb-on');
+  document.documentElement.classList.add('sn-on');
+  SLIDES.length = 0;
+  SN.forEach(x => SLIDES.push(x));
+}
 // First day of practice: Mon Nov 16, 2026 (all day), then the normal board returns
 if (new Date() >= new Date('2026-11-16T00:00:00') && new Date() < new Date('2026-11-17T00:00:00')) {
   document.documentElement.classList.add('vb-on');
@@ -1015,6 +1056,12 @@ function renderSlide(slide){
       </div>`;
     }
 
+    case 'sn-intro': {
+      return `<div class="slide-inner tv-vb tv-sn-intro"><div class="sn-eyebrow">Holmen Women&rsquo;s Wrestling</div><h1>Senior Night</h1><div class="sn-logos"><img src="assets/images/logo.png" alt=""><div class="sn-vs">VS</div><img class="sn-klf" src="assets/images/senior-night/klfyi-logo.png" alt=""></div><div class="sn-when">${slide.when}</div><div class="sn-sub">Honoring Aini &bull; Kaytlynn &bull; Avalee &bull; Celia &bull; Ellie &bull; Kayleen &bull; Kenzie &bull; Maddie</div></div>`;
+    }
+    case 'sn-photo': {
+      return `<div class="slide-inner tv-vb tv-sn"><div class="sn-bg" style="background-image:url('${slide.photo}')"></div><img class="sn-photo" src="${slide.photo}" alt=""><div class="sn-badge">Senior Night</div><div class="sn-bar"><div class="sn-name">${slide.name}</div><div class="sn-info"><div>vs KLFYI<br>${slide.when}</div><img src="assets/images/senior-night/klfyi-logo.png" alt=""></div></div></div>`;
+    }
     case 'poster': {
       return `<div class="slide-inner tv-vb tv-poster"${slide.bg ? ` style="background:${slide.bg} !important"` : ''}><img src="${slide.photo}" alt=""></div>`;
     }
