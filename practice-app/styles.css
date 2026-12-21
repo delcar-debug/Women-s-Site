@@ -917,3 +917,10 @@ html,body{overflow-y:auto}
 #coachJournalBar .cj-item.open .cj-arrow{transform:rotate(90deg)}
 #coachJournalBar .cj-text{display:none;padding:10px 14px;font-size:1.35rem;line-height:1.3;font-weight:800;color:#19191d}
 #coachJournalBar .cj-item.open .cj-text{display:block}
+
+.block-move{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.block-move button{width:48px;height:36px;border-radius:10px;border:1px solid #d9dde3;background:#f0f1f4;color:var(--maroon);font-size:1.1rem;line-height:1;padding:0;cursor:pointer}
+.block-move button:hover:not(:disabled){background:#e1e4e9}
+.block-move button:active:not(:disabled){background:#d6dae1}
+.block-move button:disabled{opacity:.3;cursor:default}
+.block.just-moved{box-shadow:0 0 0 3px rgba(122,23,50,.35);transition:box-shadow .3s}
