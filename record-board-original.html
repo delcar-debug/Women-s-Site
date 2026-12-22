@@ -562,6 +562,39 @@ html.vb-on body .tv-logo img{ filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)) !impo
 .tv-poster::after{ display:none !important; }
 .tv-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 html.poster-on .tv-logo, html.poster-on #tv-qr-box, html.poster-on #tv-countdown{ display:none !important; }
+/* Christmas workout takeover */
+html.xmas-on .tv-logo, html.xmas-on #tv-qr-box, html.xmas-on #tv-countdown{ display:none !important; }
+.tv-xmas{ background:radial-gradient(circle at 50% 0%, #1f6b3a 0%, #0e4a26 55%, #07301a 100%) !important; color:#fff; overflow:hidden; display:flex; flex-direction:column; align-items:center; padding:2.6vmin 3vmin 2vmin; box-sizing:border-box; }
+.tv-xmas::after{ display:none !important; }
+.tv-xmas .xm-border{ position:absolute; inset:1.2vmin; border:.9vmin dashed #f2c94c; border-radius:2vmin; pointer-events:none; opacity:.8; }
+.tv-xmas .xm-lights{ position:absolute; top:0; left:0; right:0; height:3.4vmin; display:flex; justify-content:space-around; align-items:flex-end; z-index:2; }
+.tv-xmas .xm-lights i{ width:2.2vmin; height:2.8vmin; border-radius:50% 50% 45% 45%; display:block; animation:xmTwinkle 1.6s infinite ease-in-out; }
+.tv-xmas .xm-lights i:nth-child(4n+1){ background:#e53935; box-shadow:0 0 1.6vmin #e53935; }
+.tv-xmas .xm-lights i:nth-child(4n+2){ background:#f2c94c; box-shadow:0 0 1.6vmin #f2c94c; animation-delay:.4s; }
+.tv-xmas .xm-lights i:nth-child(4n+3){ background:#fff; box-shadow:0 0 1.6vmin #fff; animation-delay:.8s; }
+.tv-xmas .xm-lights i:nth-child(4n){ background:#42a5f5; box-shadow:0 0 1.6vmin #42a5f5; animation-delay:1.2s; }
+@keyframes xmTwinkle{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+.tv-xmas .xm-eyebrow{ font:900 3vmin/1 'Arial Black',Arial,sans-serif; letter-spacing:.3em; color:#f2c94c; text-transform:uppercase; margin-top:2.6vmin; position:relative; z-index:3; }
+.tv-xmas h1{ font:900 9vmin/1 'Arial Black',Arial,sans-serif; text-transform:uppercase; margin:.8vmin 0 .4vmin; color:#fff; text-shadow:0 .5vmin 0 #b71c1c, 0 1vmin 2vmin rgba(0,0,0,.5); position:relative; z-index:3; }
+.tv-xmas .xm-sub{ font:700 2.8vmin/1.2 Arial,sans-serif; color:#cfe8d5; margin-bottom:1.8vmin; position:relative; z-index:3; }
+.tv-xmas .xm-bar{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:1vmin 3vmin; margin-bottom:1.6vmin; position:relative; z-index:3; }
+.tv-xmas .xm-bar .xm-sub{ margin-bottom:0; }
+.tv-xmas .xm-sw{ display:flex; align-items:center; gap:1.6vmin; background:rgba(0,0,0,.38); border:.35vmin solid #f2c94c; border-radius:2vmin; padding:.8vmin 1.8vmin; }
+.tv-xmas .xm-sw-time{ font:900 6.4vmin/1 'Arial Black',Arial,sans-serif; font-variant-numeric:tabular-nums; min-width:15vmin; text-align:center; color:#fff; }
+.tv-xmas .xm-sw.running .xm-sw-time{ color:#9dffb5; }
+.tv-xmas .xm-sw button{ font:900 3vmin/1 Arial,sans-serif; border:0; border-radius:1.2vmin; padding:1.3vmin 2.2vmin; cursor:pointer; color:#fff; background:#c62828; }
+.tv-xmas .xm-sw button.xm-sw-reset{ background:#555; }
+.tv-xmas .xm-sw.running button.xm-sw-go{ background:#e65100; }
+.tv-xmas .xm-grid{ flex:1; width:100%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(6,1fr); grid-auto-flow:column; gap:1.3vmin 2.4vmin; position:relative; z-index:3; min-height:0; }
+.tv-xmas .xm-item{ display:flex; align-items:center; gap:2vmin; background:rgba(255,255,255,.96); color:#17202b; border-radius:1.6vmin; padding:0 2vmin 0 0; border-left:0; box-shadow:0 .5vmin 1.6vmin rgba(0,0,0,.35); overflow:hidden; min-height:0; }
+.tv-xmas .xm-item:first-child .xm-text{ font-size:2.7vmin; line-height:1.1; }
+.tv-xmas .xm-item:nth-child(odd) .xm-num{ background:#c62828; }
+.tv-xmas .xm-item:nth-child(even) .xm-num{ background:#1b7a3d; }
+.tv-xmas .xm-num{ align-self:stretch; flex:0 0 9vmin; display:grid; place-items:center; color:#fff; font:900 5vmin/1 'Arial Black',Arial,sans-serif; }
+.tv-xmas .xm-text{ font:800 3.3vmin/1.12 Arial,sans-serif; text-align:left; flex:1; padding-left:2.4vmin; }
+.tv-xmas .xm-text small{ display:block; font:700 2.4vmin/1.15 Arial,sans-serif; color:#5b6670; margin-top:.3vmin; }
+.tv-xmas .xm-flake{ position:absolute; top:-6vmin; color:#fff; opacity:.85; pointer-events:none; z-index:1; animation:xmFall linear infinite; text-shadow:0 0 1vmin rgba(255,255,255,.7); }
+@keyframes xmFall{ 0%{ transform:translate3d(0,-8vmin,0) rotate(0deg); } 100%{ transform:translate3d(6vmin,112vh,0) rotate(360deg); } }
 /* Senior Night takeover */
 html.sn-on .tv-logo, html.sn-on #tv-qr-box, html.sn-on #tv-countdown{ display:none !important; }
 .tv-sn{ background:#120709 !important; }
@@ -967,6 +1000,26 @@ if (new Date() >= new Date('2026-12-17T00:00:00') && new Date() < new Date('2026
   SLIDES.length = 0;
   SN.forEach(x => SLIDES.push(x));
 }
+// Christmas workout takeover: TEMPORARY, Mon Dec 21 until 10:32 PM (about 10 minutes), then the normal board returns
+if (new Date() >= new Date('2026-12-21T00:00:00') && new Date() < new Date('2026-12-21T22:32:00')) {
+  document.documentElement.classList.add('vb-on');
+  document.documentElement.classList.add('xmas-on');
+  SLIDES.length = 0;
+  SLIDES.push({ type:'xmas', eyebrow:'Holmen Women&rsquo;s Wrestling', title:'12 Days of Christmas', sub:'Do each one in order. Merry Christmas, Vikings!', duration:600000, items:[
+    'Run to the drinking fountain at the far end of the room and back',
+    'Dummy Headlocks',
+    'Back pedal (3 mat lengths)',
+    'Box jumps',
+    'Overhead bag circles (5 each side for 10 total)',
+    'Sprawls and circle up',
+    'Sit Stands',
+    'Burpees (Chest to ground and jump at the top)',
+    'Russian Twists (9 each direction for 18 total)',
+    'Bag Slams',
+    'Frog Jumps (as far as you can)',
+    'Rope Pulls (1 full loop = one rep)'
+  ]});
+}
 // First day of practice: Mon Nov 16, 2026 (all day), then the normal board returns
 if (new Date() >= new Date('2026-11-16T00:00:00') && new Date() < new Date('2026-11-17T00:00:00')) {
   document.documentElement.classList.add('vb-on');
@@ -1056,6 +1109,13 @@ function renderSlide(slide){
       </div>`;
     }
 
+    case 'xmas': {
+      const R=(a,b)=>a+Math.random()*(b-a);
+      let lights='';for(let i=0;i<26;i++)lights+='<i></i>';
+      let flakes='';for(let i=0;i<34;i++){flakes+=`<span class="xm-flake" style="left:${R(0,100).toFixed(1)}%;font-size:${R(2.4,5.5).toFixed(1)}vmin;animation-duration:${R(9,20).toFixed(1)}s;animation-delay:-${R(0,20).toFixed(1)}s">&#10052;</span>`}
+      const items=slide.items.map((t,i)=>{const m=t.match(/^(.*?)\s*\((.*)\)\s*$/);const main=m?m[1]:t;const note=m?'<small>'+m[2]+'</small>':'';return `<div class="xm-item"><div class="xm-num">${i+1}</div><div class="xm-text">${main}${note}</div></div>`}).join('');
+      return `<div class="slide-inner tv-vb tv-xmas"><div class="xm-lights">${lights}</div><div class="xm-border"></div>${flakes}<div class="xm-eyebrow">${slide.eyebrow}</div><h1>&#127876; ${slide.title} &#127876;</h1><div class="xm-bar"><div class="xm-sub">${slide.sub}</div><div class="xm-sw" id="xmSw"><div class="xm-sw-time" id="xmSwTime">0:00.0</div><button type="button" class="xm-sw-go" id="xmSwGo" onclick="xmSwToggle(event)">Start</button><button type="button" class="xm-sw-reset" onclick="xmSwReset(event)">Reset</button></div></div><div class="xm-grid">${items}</div></div>`;
+    }
     case 'sn-intro': {
       return `<div class="slide-inner tv-vb tv-sn-intro"><div class="sn-eyebrow">Holmen Women&rsquo;s Wrestling</div><h1>Senior Night</h1><div class="sn-logos"><img src="assets/images/logo.png" alt=""><div class="sn-vs">VS</div><img class="sn-klf" src="assets/images/senior-night/klfyi-logo.png" alt=""></div><div class="sn-when">${slide.when}</div><div class="sn-sub">Honoring Aini &bull; Kaytlynn &bull; Avalee &bull; Celia &bull; Ellie &bull; Kayleen &bull; Kenzie &bull; Maddie</div></div>`;
     }
@@ -1337,6 +1397,34 @@ function goToSlide(index){
   current = (index + SLIDES.length) % SLIDES.length;
   showSlide(current);
 }
+
+// Stopwatch for the Christmas workout page (state lives here so it survives slide re-renders)
+window.__xmSW = { running:false, startAt:0, elapsed:0 };
+function xmSwMs(){ const w = window.__xmSW; return w.elapsed + (w.running ? Date.now() - w.startAt : 0); }
+function xmSwPaint(){
+  const t = document.getElementById('xmSwTime'); if(!t) return;
+  const ms = xmSwMs(), m = Math.floor(ms/60000), sec = Math.floor(ms/1000)%60, d = Math.floor(ms/100)%10;
+  t.textContent = m + ':' + String(sec).padStart(2,'0') + '.' + d;
+  const box = document.getElementById('xmSw'), go = document.getElementById('xmSwGo');
+  if(box) box.classList.toggle('running', window.__xmSW.running);
+  if(go) go.textContent = window.__xmSW.running ? 'Stop' : (window.__xmSW.elapsed ? 'Resume' : 'Start');
+}
+function xmSwToggle(e){
+  if(e){ e.stopPropagation(); e.preventDefault(); }
+  const w = window.__xmSW;
+  if(w.running){ w.elapsed += Date.now() - w.startAt; w.running = false; } else { w.startAt = Date.now(); w.running = true; }
+  xmSwPaint();
+}
+function xmSwReset(e){
+  if(e){ e.stopPropagation(); e.preventDefault(); }
+  const w = window.__xmSW; w.running = false; w.elapsed = 0; xmSwPaint();
+}
+setInterval(xmSwPaint, 100);
+document.addEventListener('keydown', function(e){
+  if(!document.getElementById('xmSw')) return;
+  if(e.key === 's' || e.key === 'S' || e.key === 'Enter'){ xmSwToggle(e); }
+  else if(e.key === 'r' || e.key === 'R'){ xmSwReset(e); }
+});
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'f' || e.key === 'F') {
