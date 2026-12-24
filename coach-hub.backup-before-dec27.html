@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Coach Hub | Holmen Women’s Wrestling</title>
+<link rel="icon" type="image/png" href="assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#6d1730">
+<style>
+:root {
+  --maroon:#6d1730; --dark:#3e0919; --soft:#f4f4f6; --white:#fff;
+  --ink:#19191d; --muted:#666b73; --border:#e1e2e5;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--soft); }
+a { color:var(--maroon); }
+button,input { font:inherit; }
+.header { height:76px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 24px; position:sticky; top:0; z-index:40; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--maroon); font-weight:900; text-decoration:none; }
+.brand img { width:54px; height:54px; object-fit:contain; }
+.header-actions { display:flex; gap:12px; align-items:center; }
+.link-button,.primary-button { border:0; border-radius:999px; min-height:43px; padding:0 17px; font-weight:850; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+.link-button { background:#fff; color:var(--maroon); border:1px solid #d8bcc5; }
+.primary-button { background:var(--maroon); color:#fff; }
+.login { min-height:calc(100vh - 76px); display:grid; place-items:center; padding:24px; background:linear-gradient(rgba(55,5,20,.91),rgba(55,5,20,.91)),radial-gradient(circle at top right,#a94461,#3d0918 65%); }
+.login-card { width:min(460px,100%); background:#fff; border-radius:25px; padding:34px; text-align:center; box-shadow:0 28px 80px rgba(0,0,0,.3); }
+.login-card img { width:110px; height:110px; object-fit:contain; margin:auto; }
+.login-card h1 { margin:8px 0; font-size:2.5rem; letter-spacing:-.05em; }
+.login-card p { color:var(--muted); line-height:1.55; }
+.login-card input { width:100%; min-height:50px; padding:0 14px; border:1px solid #d4d6da; border-radius:11px; outline:none; margin-top:8px; }
+.login-card input:focus { border-color:var(--maroon); box-shadow:0 0 0 3px rgba(109,23,48,.12); }
+.login-card .primary-button { width:100%; margin-top:14px; }
+.error { display:none; color:#982323; background:#fff0f0; border-radius:10px; margin-top:12px; padding:10px; font-weight:750; }
+.app { display:none; }
+.hero { position:relative; overflow:hidden; background:linear-gradient(135deg,var(--maroon),var(--dark)); color:#fff; padding:45px 28px; }
+.hero-watermark { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; z-index:0; pointer-events:none; overflow:hidden; }
+.hero-watermark img { width:min(700px,70%); opacity:.12; object-fit:contain; transform:translateY(45%);}
+.hero-inner { position:relative; z-index:1; width:min(1240px,100%); margin:auto; display:flex; justify-content:space-between; align-items:end; gap:25px; flex-wrap:wrap; }
+.hero-inner-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.hero h1 { margin:5px 0 8px; font-size:clamp(2.4rem,5vw,4.4rem); letter-spacing:-.055em; }
+.hero p { margin:0; color:#ecd9df; line-height:1.6; max-width:720px; }
+.eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:900; color:#efc8d4; }
+.layout { width:min(1240px,calc(100% - 28px)); margin:28px auto 70px; display:grid; grid-template-columns:300px 1fr; gap:24px; align-items:start; }
+.sidebar { position:sticky; top:100px; background:#fff; border:1px solid var(--border); border-radius:20px; overflow:hidden; box-shadow:0 10px 35px rgba(20,15,17,.06); }
+.sidebar-top { padding:20px; border-bottom:1px solid var(--border); }
+.sidebar h2 { margin:0 0 12px; font-size:1.25rem; }
+.search { width:100%; min-height:42px; padding:0 12px; border:1px solid #d8dade; border-radius:10px; outline:none; }
+.toc { padding:9px; display:grid; gap:4px; }
+.toc-link { border:0; border-radius:10px; background:transparent; text-align:left; padding:11px 12px; cursor:pointer; font-weight:720; color:#3b3d43; display:flex; gap:10px; align-items:flex-start; }
+.toc-link span { color:var(--maroon); font-weight:950; }
+.toc-link:hover,.toc-link.active { background:#f5e9ed; color:var(--maroon); }
+.content { min-width:0; }
+.handbook-section { display:none; background:#fff; border:1px solid var(--border); border-radius:24px; padding:clamp(24px,5vw,50px); box-shadow:0 14px 45px rgba(20,15,17,.07); }
+.handbook-section.active { display:block; }
+.section-number { color:var(--maroon); font-size:.82rem; letter-spacing:.15em; font-weight:950; }
+.handbook-section h2 { margin:8px 0 27px; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-.05em; }
+.section-body h3 { margin:32px 0 10px; color:var(--maroon); font-size:1.3rem; }
+.section-body h4 { margin:22px 0 8px; color:var(--ink,#19191d); font-size:1.05rem; letter-spacing:-.01em; }
+.section-body p,.section-body li { line-height:1.72; }
+.section-body ul,.section-body ol { padding-left:24px; }
+.section-body li { margin:8px 0; }
+.section-body ul ul,.section-body ol ol,.section-body ul ol,.section-body ol ul { margin-top:6px; }
+blockquote { margin:22px 0; padding:22px 25px; border-left:5px solid var(--maroon); background:#f7f2f4; border-radius:0 14px 14px 0; line-height:1.72; font-size:1.04rem; }
+blockquote cite { display:block; margin-top:10px; font-style:normal; font-weight:800; color:var(--maroon); }
+.pagination { display:flex; justify-content:space-between; gap:12px; margin-top:18px; }
+.pagination button { border:1px solid #d8bcc5; background:#fff; color:var(--maroon); border-radius:999px; min-height:44px; padding:0 17px; font-weight:850; cursor:pointer; }
+.pagination button:disabled { opacity:.35; cursor:not-allowed; }
+.search-results { display:none; background:#fff; border:1px solid var(--border); border-radius:18px; padding:18px; margin-bottom:16px; }
+.search-result { display:block; width:100%; text-align:left; border:0; background:#f8f8f9; border-radius:11px; padding:13px; margin:8px 0; cursor:pointer; }
+.search-result strong { color:var(--maroon); }
+.mobile-toc { display:none; width:100%; min-height:52px; border:1px solid #d4d6da; border-radius:11px; padding:0 14px; background:#fff; font-size:1.02rem; }
+.note-card { margin-top:18px; padding:14px 15px; border-left:4px solid var(--maroon); border-radius:0 12px 12px 0; background:#f8f1f4; color:#4f4146; line-height:1.55; font-size:.95rem; }
+.weekly-updates { width:min(1240px,calc(100% - 28px)); margin:24px auto 0; }
+.weekly-updates h2 { margin:0 0 14px; font-size:1.65rem; letter-spacing:-.03em; }
+.update-card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:22px 24px; box-shadow:0 10px 32px rgba(20,15,17,.06); margin-bottom:16px; }
+.update-card:last-child { margin-bottom:0; }
+.update-card summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.update-card summary::-webkit-details-marker { display:none; }
+.update-card summary::after { content:"+"; font-size:1.3rem; font-weight:900; color:var(--maroon); flex:none; transition:transform .15s ease; }
+.update-card[open] summary::after { transform:rotate(45deg); }
+.update-date { text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:850; color:var(--maroon); }
+.update-body { white-space:pre-line; line-height:1.7; color:#2a2a2e; margin-top:14px; }
+.resource-library { width:min(1240px,calc(100% - 28px)); margin:28px auto 0; }
+.resource-library h2 { margin:0 0 14px; font-size:1.4rem; letter-spacing:-.03em; }
+.resource-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.resource-card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:20px; box-shadow:0 10px 32px rgba(20,15,17,.06); }
+.resource-card h3 { margin:0 0 8px; font-size:1.15rem; }
+.resource-card p { color:var(--muted); line-height:1.5; }
+.resource-card-actions { margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; }
+.resource-card.wide { grid-column:1/-1; }
+.resource-message { margin-top:14px; padding:14px 15px; border-left:4px solid var(--maroon); border-radius:0 12px 12px 0; background:#f8f1f4; color:#4f4146; line-height:1.55; font-size:.95rem; }
+.learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.learning-item { border:1px solid var(--border); border-radius:14px; padding:16px; background:#fafafa; display:flex; flex-direction:column; align-items:flex-start; gap:9px; }
+.learning-item strong { font-size:1.05rem; }
+.learning-item span { color:var(--muted); line-height:1.45; }
+.learning-item .primary-button { margin-top:auto; }
+@media(max-width:900px) { .resource-card-grid { grid-template-columns:1fr; } }
+@media(max-width:760px) { .learning-grid { grid-template-columns:1fr; } }
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+  .sidebar { position:static; }
+  .toc { display:none; }
+  .mobile-toc { display:block; }
+}
+@media(max-width:620px) {
+  .header { padding:0 13px; }
+  .brand span { display:none; }
+  .header-actions .link-button { display:none; }
+  .hero { padding:38px 18px; }
+  .layout { width:min(100% - 18px,1240px); margin-top:18px; }
+  .handbook-section { border-radius:18px; padding:22px 18px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html"><img src="assets/images/logo-mark.png" alt="Holmen Women's Wrestling logo"><span>Holmen Women’s Wrestling</span></a>
+  <div class="header-actions">
+    <a class="link-button" href="index.html">Back to Home</a>
+    <button id="logout" class="primary-button" style="display:none">Log Out</button>
+  </div>
+</header>
+
+<main>
+<section id="login" class="login">
+  <form id="loginForm" class="login-card">
+    <img src="assets/images/logo.png" alt="Holmen Women's Wrestling logo">
+    <div class="eyebrow" style="color:var(--maroon)">Private coach access</div>
+    <h1>Coach Hub</h1>
+    <p>Enter the coach passcode to access coach-only resources.</p>
+    <label for="coach-passcode" style="display:block;text-align:left;font-weight:850">Coach Passcode</label>
+    <input type="text" name="username" id="coach-hub-username" value="Coach Hub" autocomplete="username" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1" aria-hidden="true">
+    <input id="coach-passcode" name="coach-hub-passcode" type="password" autocomplete="current-password" required>
+    <button class="primary-button" type="submit">Enter Coach Hub</button>
+    <div id="error" class="error">That passcode is incorrect.</div>
+  </form>
+</section>
+
+<section id="app" class="app">
+  <div class="hero">
+    <div class="hero-watermark"><img src="assets/images/logo.png" alt=""></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Coach Resources</div>
+        <h1>Coach Hub</h1>
+        <p>Your one-stop location for the coaching philosophy, quick links, and coach-only resources. #forher</p>
+      </div>
+      <div class="hero-inner-actions">
+        <a class="link-button" href="practice-app/index.html">🤼‍♀️ Practice App</a>
+        <a class="link-button" href="#philosophy-link" onclick="document.querySelector('.layout').scrollIntoView({behavior:'smooth'});return false;">📖 Read Coaching Philosophy</a>
+        <a class="link-button" href="practice-app/index.html#inbox" title="Practice Inbox" aria-label="Practice Inbox" style="padding:0 14px;font-size:1.2rem">📓</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="weekly-updates" class="weekly-updates">
+    <h2>Weekly Updates</h2>
+    <details class="update-card">
+      <summary><div class="update-date">Week of December 20, 2026 — Coach Carl</div></summary>
+      <div class="update-body"><strong>Hi Team!</strong>
+
+<strong>🎉 Senior Night &amp; Weekend Recap</strong>
+Senior night was a great way to honor our big senior class! A huge thank you to Diana Lambries, who organized it, and to all the other parents who helped out. When it comes to this group, Nothing Else Matters more than how special they've been to our program.
+
+Congrats on the team win yesterday! Also congrats to:
+• Aini on reaching 100 career wins
+• Aini, Kaytlynn, Ruby, and Avalee for winning their brackets
+• Lillie for her first high school win. That's One, with many more to come!
+
+<strong>🏛️ Pillars</strong>
+Remember to give pillars to your teammates. You can find the pillar link on our website: <a href="https://holmenwomenswrestling.com/" target="_blank" rel="noopener">holmenwomenswrestling.com</a>
+
+<strong>🎄 Christmas Outfits</strong>
+Every wrestler was sent a name. Your job is to pick an outfit for that person. Make it as ridiculous as possible!
+• Tuesday (12/22): We hand out outfits at practice
+• Wednesday (12/23): Wear them to school for Christmas Dress Up Day
+
+<strong>🤼 This Week at Practice</strong>
+• 12 Days of Christmas Workout: This annual tradition is coming up soon! Bring your Fuel and compete for a good time.
+• Technique focus: We'll clean up a few positions as a team:
+• Headlock defense
+• Not reaching over on shot defense
+• Getting an arm through to fight off our backs
+
+<strong>⚠️ Schedule Change</strong>
+We now have a dual with Lancaster scheduled for Tuesday, January 12th! We'll travel to them, and the dual starts at 6:30 PM.
+
+<strong>📅 Schedule: Please note all the times over break</strong>
+
+<strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Week of Dec 21</strong>
+
+<strong>Mon, Dec 21</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+• Bi-State wrestle-offs during practice
+
+<strong>Tue, Dec 22</strong>
+• 3:10–5:30 PM: Practice
+• Bi-State wrestle-offs during practice
+• Christmas outfit hand-out
+
+<strong>Wed, Dec 23</strong>
+• Christmas Dress Up Day at school
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Dec 24 &amp; Fri, Dec 25</strong>
+• No practice. Merry Christmas!
+
+<strong>Sat, Dec 26</strong>
+• 11:00 AM–1:00 PM: Practice
+
+<strong>Sun, Dec 27</strong>
+• 11:00 AM–1:00 PM: Practice
+
+<hr style="border:0;border-top:2px solid #e1e2e5;margin:6px 0 10px"><strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Week of Dec 28</strong>
+
+<strong>Mon, Dec 28</strong>
+• 9:00–11:00 AM: Practice
+
+<strong>Tue, Dec 29 &amp; Wed, Dec 30: Bi-State Classic</strong> (La Crosse Center)
+• The whole team is either competing or volunteering
+
+<strong>Thu, Dec 31 &amp; Fri, Jan 1</strong>
+• No practice. Happy New Year!
+
+<strong>Sun, Jan 3</strong>
+• 11:00 AM–1:00 PM: Practice
+
+<hr style="border:0;border-top:2px solid #e1e2e5;margin:6px 0 10px"><strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Back from Break</strong>
+
+<strong>Mon, Jan 4</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Tue, Jan 5: MVC Scramble</strong> (Onalaska High School)
+
+It's Sad, But True the season is going by fast already.
+
+Merry Christmas!
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Matboss, Lucha Fit, Pictures — Coach Carl</div></summary>
+      <div class="update-body"><strong>Hola again team,</strong>
+
+<strong>🧠 Lucha Fit Reminder</strong>
+• Reminder to find an email from Katherine Shai (Lucha Fit), fill out the mindset assessment, and send it to me.
+• We'll do more mindset on Thursday. Please complete it by then. If you can't figure it out, let me know and we can do the assessment after practice Thursday too.
+
+<strong>🎥 Matboss</strong>
+Here is the link to join Matboss, where you can watch any of your matches: <a href="https://app.matboss.com/invite/ucQx-ojji" target="_blank" rel="noopener">Join Matboss</a>
+Thank you to Audrey, Ryley, Madee, and anyone else who helped with taking the videos this weekend!
+
+<strong>📸 Pictures</strong>
+• Here are all the pictures Coach Kelsie took for us: <a href="https://drive.google.com/drive/folders/1r02VdGD9Dj7U9819B5syVMg4JDlSdUmQ?usp=sharing" target="_blank" rel="noopener">Photo folder</a>
+• They're also under Media Gallery on the website.
+• We're working on naming each one so you can easily find all of yours.
+
+See you tomorrow!
+
+Coach Carl</div>
+    </details>
+    <div style="text-align:right;margin-top:4px">
+      <a class="link-button" href="weekly-updates-archive.html">View Archive of Past Updates</a>
+    </div>
+  </section>
+
+  <section class="resource-library">
+    <h2>Quick Links</h2>
+    <div class="resource-card-grid">
+      <article class="resource-card">
+        <h3>🏛️ Pillar Tracking</h3>
+        <p>Live feed of nominations from the Pillar Tracking Form, newest first — no spreadsheet needed.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="https://docs.google.com/forms/d/e/1FAIpQLSekt3VhVMqfFiLDu7L0i1TcrzW-ZM2Em4XG8ihFkejPHAXKgA/viewform" target="_blank" rel="noopener">Nominate for Pillar</a>
+          <a class="link-button" href="pillar-nominations.html">Nominees</a>
+          <a class="link-button" href="https://docs.google.com/spreadsheets/d/1KqIIGXvJ-bAifBEFuK46Ne9mUAsXcqqltLgEG28sBto/edit?gid=2055283985#gid=2055283985" target="_blank" rel="noopener">Google Sheet</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>🤼 Technique Philosophy &amp; Library</h3>
+        <p>Our approach to technique, priorities by position, and the full video library.</p>
+        <div class="resource-card-actions">
+          <button class="primary-button" type="button" onclick="document.querySelector('#techLayout').scrollIntoView({behavior:'smooth'})">Open Technique Library</button>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>🏫 Athletics Website</h3>
+        <p>District athletics site for schedules, forms, and general info.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="https://www.holmen.k12.wi.us/activities-athletics" target="_blank" rel="noopener">Open Athletics Website</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>📊 Coach Dashboard</h3>
+        <p>Shared coach dashboard site.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="https://sites.google.com/holmen.k12.wi.us/coaches-dashboard/home" target="_blank" rel="noopener">Open Coach Dashboard</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>🗓️ Season Prep</h3>
+        <p>Season prep planning document.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="https://docs.google.com/document/d/1blq-f79xGdk2n1LMo4Jy1564ApIkT4P4V6wAQi8d3kM/edit?tab=t.0#heading=h.1aopbecgjrp" target="_blank" rel="noopener">Open Season Prep</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>🎒 Equipment Tracker</h3>
+        <p>Editable, per-wrestler singlet, shorts, 1/4 zip, and bag checkout tracker.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="equipment-tracker.html">Open Equipment Tracker</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>📧 Newsletter</h3>
+        <p>Manage subscribers and send out newsletter updates to parents and athletes.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="https://us18.admin.mailchimp.com/" target="_blank" rel="noopener">Open Mailchimp</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>📹 Manager Hub</h3>
+        <p>Manager expectations, task checklist, and equipment/roster access for team managers.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="manager-hub.html">Open Manager Hub</a>
+        </div>
+      </article>
+
+      <article class="resource-card">
+        <h3>📺 Hallway TV Showcase</h3>
+        <p>Auto-looping slideshow of team photos, quotes, and highlights for the TV outside the wrestling room.</p>
+        <div class="resource-card-actions">
+          <a class="primary-button" href="record-board.html" target="_blank" rel="noopener">Open Hallway TV</a>
+        </div>
+      </article>
+
+      <article class="resource-card wide">
+        <h3>📝 Preseason Tasks</h3>
+        <p>Required forms and documents to complete before the season begins.</p>
+        <div class="learning-grid">
+          <div class="learning-item">
+            <strong>🚌 Transportation Forms</strong>
+            <span>Alternative vehicle driver information through district transportation services.</span>
+            <a class="primary-button" href="https://www.holmen.k12.wi.us/departments/transportation-services/alternative-vehicle-drivers" target="_blank" rel="noopener">Open Transportation Forms</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🤝 Volunteer Coach Paperwork</strong>
+            <span>Required paperwork for volunteer coaches.</span>
+            <a class="primary-button" href="https://docs.google.com/document/d/1BNcR3T8UUursVAJVOqD9CpXGQ6gPfgMHobUgmk64qjg/edit?tab=t.0#heading=h.shxuvwperfkb" target="_blank" rel="noopener">Open Volunteer Coach Paperwork</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>📄 Contracted Coach Paperwork</strong>
+            <span>Required paperwork for contracted coaches.</span>
+            <a class="primary-button" href="https://docs.google.com/document/d/1sos1r-39WMGOjARNfNfBPsDlxU_6khCyfX1BZ3ifQNc/edit?tab=t.0#heading=h.malhb7xfnypa" target="_blank" rel="noopener">Open Contracted Coach Paperwork</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🎥 Review Technique</strong>
+            <span>Technique review videos for the season.</span>
+            <a class="primary-button" href="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" target="_blank" rel="noopener">Watch Videos</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource-card wide">
+        <h3>📚 Learning Resources</h3>
+        <p>Helpful resources for wrestlers, parents, and coaches.</p>
+
+        <div class="learning-grid">
+          <div class="learning-item">
+            <strong>⚖️ LuchaFit</strong>
+            <span>Best all-around girls wrestling resource available.</span>
+            <a class="primary-button" href="https://www.luchafit.com/" target="_blank" rel="noopener">Visit LuchaFit</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>📄 Prime, Peak, Rest</strong>
+            <span>A LuchaFit guide to training cycles — priming, peaking, and resting throughout the season.</span>
+            <a class="primary-button" href="https://drive.google.com/file/d/1arL9BgqV5_DyoeyKvtvyTmIOH30Sz8Wy/view?usp=sharing" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>⚖️ Weight Management Guide</strong>
+            <span><em>The Female Wrestler’s Guide to Weight Mastery</em> by Katherine Shai and LuchaFit. Losing weight is never required — this is a resource for wrestlers who choose to manage their weight safely.</span>
+            <a class="primary-button" href="assets/pdfs/weight-management-guide.pdf" target="_blank" rel="noopener">Open Guide</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🎗️ Wrestle Like A Girl</strong>
+            <span>Empowering girls and women through wrestling, with resources and coach certification.</span>
+            <a class="primary-button" href="https://wrestlelikeagirl.org/" target="_blank" rel="noopener">Visit Wrestle Like A Girl</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>👧 Coaching HER</strong>
+            <span>Coaching girls and building positive team culture.</span>
+            <a class="primary-button" href="https://www.coachingher.com/" target="_blank" rel="noopener">Visit Coaching HER</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🤼 Fanatic Wrestling</strong>
+            <span>Technique instruction from elite wrestlers and coaches.</span>
+            <a class="primary-button" href="https://fanaticwrestling.com/" target="_blank" rel="noopener">Visit Fanatic Wrestling</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🧑‍🏫 Coaches Insider</strong>
+            <span>Coaching education, clinics, and articles.</span>
+            <a class="primary-button" href="https://coachesinsider.com/" target="_blank" rel="noopener">Visit Coaches Insider</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🧠 Wrestling Mindset</strong>
+            <span>Mental performance resources for wrestlers.</span>
+            <a class="primary-button" href="https://www.wrestlingmindset.com/" target="_blank" rel="noopener">Visit Wrestling Mindset</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>📓 All In Wrestler's Journal</strong>
+            <span>Goal setting, habits, and self-reflection.</span>
+            <a class="primary-button" href="https://allinwrestlersjournal.com/" target="_blank" rel="noopener">Visit All In Journal</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>📺 FloWrestling</strong>
+            <span>Live events, rankings, news, and match videos.<br>Login: delcar@holmen.k12.wi.us / 123456a</span>
+            <a class="primary-button" href="https://www.flowrestling.org/" target="_blank" rel="noopener">Visit FloWrestling</a>
+          </div>
+
+          <div class="learning-item">
+            <strong>🎓 How To Choose A Women's College Wrestling Program</strong>
+            <span>A FloWrestling guide covering NCAA/NAIA/NJCAA options, scholarships, recruiting, and questions to ask coaches.</span>
+            <a class="primary-button" href="https://www.flowrestling.org/articles/12794622-how-to-choose-a-womens-college-wrestling-program?classic=true" target="_blank" rel="noopener">Read the Guide</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="layout" id="mainHandbookLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h2>Sections</h2>
+        <input id="searchInput" class="search" type="search" placeholder="Search philosophy…">
+        <select id="mobileToc" class="mobile-toc" aria-label="Choose section">
+          <option value="expectations">01 — Head vs Assistant Coach Expectations</option>
+          <option value="shared">02 — Shared Expectations</option>
+          <option value="new-coach-expectations">03 — New Coach Expectations</option>
+          <option value="leadership">04 — Leadership Keys</option>
+          <option value="practice-types">05 — Learning vs. Performance Practice</option>
+          <option value="feedback">06 — Giving Good Feedback</option>
+          <option value="improve">07 — Improve as Coaches</option>
+        </select>
+      </div>
+      <nav class="toc">
+        <button class="toc-link active" data-target="expectations"><span>01</span>Head vs Assistant Coach Expectations</button>
+        <button class="toc-link" data-target="shared"><span>02</span>Shared Expectations</button>
+        <button class="toc-link" data-target="new-coach-expectations"><span>03</span>New Coach Expectations</button>
+        <button class="toc-link" data-target="leadership"><span>04</span>Leadership Keys</button>
+        <button class="toc-link" data-target="practice-types"><span>05</span>Learning vs. Performance Practice</button>
+        <button class="toc-link" data-target="feedback"><span>06</span>Giving Good Feedback</button>
+        <button class="toc-link" data-target="improve"><span>07</span>Improve as Coaches</button>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <div id="searchResults" class="search-results"></div>
+
+      <article class="handbook-section active" id="expectations" data-index="0">
+        <div class="section-number">01</div>
+        <h2>Head vs Assistant Coach Expectations</h2>
+        <div class="section-body">
+<p>We are the best women’s wrestling staff in the state and one of the best in the country. Our girls are lucky to have such a good and dedicated staff.</p>
+<h3>Head Coach Expectations</h3>
+<ul>
+<li>Create practice plans</li>
+<li>Take care of or delegate whatever needs to be done — schedule, weights, Track, roster, Matboss, or anything else that needs to be done</li>
+<li>Put assistants in a position to succeed</li>
+<li>Make the final decisions</li>
+</ul>
+<h3>Assistant Coach Expectations</h3>
+<ul>
+<li>Assist in practice and meets and complete any delegated tasks
+  <ul>
+    <li>There is a checklist to go through in the preseason to make roles clear</li>
+    <li>Go to Coach Carl first with questions/concerns regarding anything about the program</li>
+  </ul>
+</li>
+<li>Direct parents, wrestlers, and other coaches to Coach Carl if they have a concern</li>
+</ul>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="shared" data-index="1">
+        <div class="section-number">02</div>
+        <h2>Shared Expectations</h2>
+        <div class="section-body">
+<ul>
+<li>Love and care about the girls, follow For Her, and help create a fun, positive, and relaxed environment.</li>
+<li><strong>Use only SportsYou, Bound, or email (only if you have a school email address) to communicate with athletes.</strong></li>
+<li><strong>Know why — point of emphasis.</strong>
+  <ul>
+    <li>As head coach, Coach Carl needs to explain more of the why behind how we do things. There is now a “why” section to our practice plan, and we will go over a practice goal for each day.</li>
+    <li><strong>Coach Carl expects all assistants to know why if asked by the girls.</strong></li>
+  </ul>
+</li>
+<li>Create and develop leaders on the team through our leadership meetings, and be a good leader yourself.</li>
+<li>Give good feedback.</li>
+<li>Improve as coaches.</li>
+<li>Disagree and commit while supporting each other.
+  <ul>
+    <li>We want open and healthy discussion among the coaches. We won’t agree on everything, and that’s okay. Even when we disagree, we all commit and let Coach Carl make the final decision.</li>
+  </ul>
+</li>
+<li>Participate in a weekly coaches meeting every Monday after practice.</li>
+</ul>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="new-coach-expectations" data-index="2">
+        <div class="section-number">03</div>
+        <h2>New Coach Expectations</h2>
+        <div class="section-body">
+<p>The purpose of these expectations is to help make the experience of first-year coaches a positive and successful one.</p>
+<h3>1. They Can Still Be Friends — But They Are Coaches Now</h3>
+<p>New coaches can still be friends with wrestlers they competed with. There just needs to be a clear boundary between information shared among coaches and information shared with athletes.</p>
+<p>This includes things such as:</p>
+<ul>
+<li>Lineup decisions or discussions</li>
+<li>Private conversations between coaches</li>
+<li>Team or athlete issues that coaches are handling</li>
+<li>Coaching disagreements</li>
+<li>Other information they know specifically because they are now a coach</li>
+</ul>
+<p>Most importantly, new coaches cannot discuss, encourage, participate in, or ignore anything that would violate school, WIAA, team, or coaching rules or codes of conduct.</p>
+<h3>2. Understand That They Are Brand New to Coaching</h3>
+<p>Ideas and input are absolutely appreciated. At the same time, first-year coaches need to understand that they are new to coaching. They should not take it personally or assume their opinion isn't valued when the coaching staff decides to do something differently than they suggested.</p>
+<p>They should always feel free to ask why a decision was made. There is always a reason, and the coaching staff will always be willing to explain it.</p>
+<h3>3. Their Primary Role Initially</h3>
+<p>The primary role of new coaches will be helping athletes get better in the wrestling room.</p>
+<p>That will primarily mean:</p>
+<ul>
+<li>Serving as a practice partner</li>
+<li>Working individually with wrestlers</li>
+<li>Walking around during drills and helping athletes with technique</li>
+<li>Reinforcing the techniques and concepts being taught by the coaching staff</li>
+<li>Asking questions and learning from the other coaches</li>
+</ul>
+<p>New coaches will not be expected to immediately make lineup decisions, plan practices, run large portions of practice, or make major program decisions. Those opportunities can come with experience.</p>
+<h3>4. What a Successful First Year Looks Like</h3>
+<p>There is no pressure on first-year coaches to feel like they need to be doing a lot of things. First-year coaches who build strong relationships with the girls and are a positive influence on the team's culture are making a real difference. That alone makes for a great first year.</p>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="leadership" data-index="3">
+        <div class="section-number">04</div>
+        <h2>Leadership Keys</h2>
+        <div class="section-body">
+<p>The leadership skill set is based on our ability to execute two fundamental aspects of leadership: 1) building trust, and 2) getting results with our wrestlers and guiding them to their full potential.</p>
+<h3>Building Trust Keys</h3>
+<p><strong>1) Connection</strong></p>
+<ul>
+<li>Listen to the girls and value their feedback — one of the best ways to show them we care, even if we don’t use the feedback. (There is also a limit to how much we take in, so they don’t feel like they can run or overrule things.)</li>
+<li>Connect with wrestlers on a personal level. Be positive. Get to know them. Create lollipop moments for them. Reach out to them when we don’t see them. Ask how they are doing, and talk to every girl every day.</li>
+<li>Use resources to help the girls with things off the mat (<a href="https://lifesports.osu.edu/coach-beyond/take-our-online-trainings/" target="_blank" rel="noopener">Coach Beyond Training</a>).</li>
+</ul>
+<p><strong>2) Character</strong></p>
+<ul>
+<li>Display ethical character and trust. Follow our pillars.</li>
+</ul>
+<p><strong>3) Competence</strong></p>
+<ul>
+<li>Have the competence, knowledge, and skill to help them. Use resources such as email newsletters.</li>
+<li><strong>Know why — point of emphasis this year.</strong> As head coach, Coach Carl needs to explain more of the why behind how we do things. There is now a “why” section to our practice plan, and we will go over a practice goal for each day. <strong>Coach Carl expects all assistants to know why if asked by the girls.</strong></li>
+</ul>
+<h3>Getting Results Keys</h3>
+<p><strong>1) Clarity</strong></p>
+<ul>
+<li>We are all on the same page. Know all information sent out in emails. Turn on SportsYou phone notifications.</li>
+</ul>
+<p><strong>2) Accountability</strong></p>
+<ul>
+<li>Provide accountability for our wrestlers so that they do what they say they will do. We set a good example by being accountable ourselves.</li>
+</ul>
+<p><strong>3) Expect and navigate adversity</strong></p>
+<ul>
+<li>Things will go wrong sometimes. We don’t flinch — we handle it. Have an elite mindset and follow the mindset practical applications.</li>
+</ul>
+<blockquote>Cain, Brian. (2019). <em>Mental Performance Mastery Coaching Certification Course Manual</em> (2nd ed.). Brian Cain Peak Performance.</blockquote>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="practice-types" data-index="4">
+        <div class="section-number">05</div>
+        <h2>Learning vs. Performance Practice</h2>
+        <div class="section-body">
+<p>Not every practice should look or feel the same. Most of our practice time should be learning practice, with performance practice reserved for specific moments close to competition.</p>
+<h3>Learning Practice</h3>
+<ul>
+<li>The goal is long-term skill development, not looking good today.</li>
+<li>Wrestlers are allowed a higher degree of error — mistakes are part of the process, not something to eliminate immediately.</li>
+<li>Lower pressure, lower stakes. This is where risk-taking, experimentation, and trying new moves should happen.</li>
+<li>Feedback is often delayed or given in summary form so wrestlers build their own internal feedback instead of relying on us for every rep.</li>
+<li>This should make up the majority of our practices.</li>
+</ul>
+<h3>Performance Practice</h3>
+<ul>
+<li>The goal is to simulate competition — pace, pressure, and intensity should be close to match speed.</li>
+<li>Wrestlers are held to a lower degree of error. This is a time to execute what's already been learned, not to work out new technique.</li>
+<li>Higher pressure, higher stakes — closer to what they'll feel at a dual or tournament.</li>
+<li>Feedback is immediate and direct since the priority is short-term performance.</li>
+<li>Use this sparingly and intentionally — for example, the practice right before regionals or a big dual.</li>
+</ul>
+<p><strong>Summary:</strong> If we treat every practice like a performance practice, wrestlers never get the room to make mistakes and actually learn. If we treat every practice like a learning practice, they won't be ready for the pressure of competition. Know which one you're running, and coach it accordingly.</p>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="feedback" data-index="5">
+        <div class="section-number">06</div>
+        <h2>Giving Good Feedback</h2>
+        <div class="section-body">
+<h3>Constructive and Positive Feedback</h3>
+<ul>
+<li>Consistent positive feedback helps build a culture of psychological safety — an environment where wrestlers feel safe to take risks, be themselves, offer up new ideas, and make mistakes.</li>
+<li>Giving short-term achievable goals improves self-efficacy and gives motivation.</li>
+<li><strong>Clearly point out improvements.</strong> Even if a wrestler isn’t improving in wins and losses, she is probably improving in something else, like her technique.</li>
+</ul>
+<h3>Learning Feedback</h3>
+<ul>
+<li><strong>1) Quiz them.</strong> Ask them how they could improve on something instead of just telling them. Making them think reinforces long-term learning.</li>
+<li><strong>2) Summary feedback.</strong> Feedback provided after a series of no-feedback attempts. Wrestlers retain more with summary feedback — we don’t correct every rep, especially with new wrestlers. When the goal is long-term learning, they need a break in feedback in order to develop their own internal feedback.</li>
+<li><strong>3) Bandwidth.</strong> Give feedback only when the wrestler reaches a certain degree of error. Let them make small mistakes without being overwhelmed with feedback.</li>
+</ul>
+<p><strong>Summary:</strong> During learning practices (most of them), allow some degree of error and let wrestlers make mistakes without providing feedback. Ask questions first before giving feedback.</p>
+<blockquote>
+“Your double leg set up is awesome. I can tell you’ve been practicing it. What do you think about the finish?”<br>
+“I don’t know…”<br>
+“Where should your head be when taking the shot?”<br>
+“Um… up as high as possible.”
+</blockquote>
+<h3>Performance Feedback</h3>
+<ul>
+<li><strong>1) Immediate feedback.</strong> Tell them directly right away, which leads to more improvement in short-term performance.</li>
+</ul>
+<p><strong>Summary:</strong> During a performance practice — the day before regionals, for example — let them know right away with less degree of error. There’s no need to ask questions.</p>
+<blockquote>“The double leg set up and shot was great. Keep your head up on the finish.”</blockquote>
+<h3>Elite Mindset Feedback</h3>
+<ul>
+<li><strong>1) Praise the process and effort</strong> (what they can control).</li>
+</ul>
+<blockquote>“Wow. Your double is explosive. I can tell you’ve drilled it.” — instead of, “Wow. You’re a gifted athlete.”<br>If she is a “gifted” athlete, maybe she’s actually not — maybe she is the athlete she is because she’s been working at becoming an athlete her whole life, and all that time and effort can be praised too.</blockquote>
+<p><strong>Summary:</strong> Providing effort- and process-based feedback consistently can make a big impact.</p>
+        </div>
+      </article>
+
+      <article class="handbook-section" id="improve" data-index="6">
+        <div class="section-number">07</div>
+        <h2>Improve as Coaches</h2>
+        <div class="section-body">
+<p>All of our coaches work to improve as coaches, both for ourselves and for the program. If a coach has a coaching goal beyond their current role, let Coach Carl know.</p>
+<h3>Ways to Improve</h3>
+<ul>
+<li>Check out the learning resources in the Coach Hub</li>
+<li>Watch wrestling, especially live women’s events on Flo</li>
+<li>Attend the Wisconsin Wrestling Association Clinic in November each year</li>
+<li>Attend the online WWA meetings / Girl’s Advisory Meetings</li>
+<li>Become a USA Wrestling Member and become Teal Certified</li>
+</ul>
+<h3>Other Opportunities</h3>
+<p>Carl is a Wisconsin Wrestling Association member, a member of the Wisconsin Girl’s Wrestling Advisory Group, started the girls team rankings committee, a USA Wrestling freestyle/Greco official (and he’s okay at it 😉), Wisconsin Wrestling Federation Girls National Team Coach, and likely the next WWF Women’s Director. Let him know if you want to get involved in any of those.</p>
+        </div>
+      </article>
+
+
+      <div class="pagination">
+        <button id="prevButton">← Previous</button>
+        <button id="nextButton">Next →</button>
+      </div>
+
+      <div class="note-card">More coach resources — practice plans, roster tools, and more — will be added here next. Let Coach Carl know what should go here.</div>
+    </div>
+  </div>
+
+  <section class="technique-hub-intro" style="max-width:900px;margin:48px auto 0;text-align:center;padding:0 20px 8px">
+    <h2 style="margin:0 0 10px">Technique Philosophy &amp; Library</h2>
+    <p style="color:var(--muted,#6b6b70)">Our approach to technique, priorities by position, and the full library of instructional videos — kept separate from the handbook above.</p>
+  </section>
+
+  <div class="layout" id="techLayout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h2>Sections</h2>
+        <input id="techSearchInput" class="search" type="search" placeholder="Search technique…">
+        <select id="techMobileToc" class="mobile-toc" aria-label="Choose technique section">
+          <option value="tech-philosophy">01 — Technique Philosophy</option>
+          <option value="tech-neutral-basics">02 — Neutral: Basics & Hand Fighting</option>
+          <option value="tech-neutral-clearing">03 — Neutral: Clearing Ties</option>
+          <option value="tech-neutral-controlling">04 — Neutral: Controlling Ties</option>
+          <option value="tech-neutral-offense">05 — Neutral: Offense</option>
+          <option value="tech-neutral-defense">06 — Neutral: Defense</option>
+          <option value="tech-top-breakdowns">07 — Top: Breakdowns</option>
+          <option value="tech-top-turns">08 — Top: Turns</option>
+          <option value="tech-top-pinning">09 — Top: Pinning & Defense</option>
+          <option value="tech-bottom-base">10 — Bottom: Base & Escapes</option>
+          <option value="tech-bottom-turndefense">11 — Bottom: Turn Defense</option>
+          <option value="tech-bottom-offback">12 — Bottom: Fighting Off Back</option>
+          <option value="tech-bottom-other">13 — Bottom: Other Technique</option>
+        </select>
+      </div>
+      <nav class="toc">
+        <button class="toc-link active" data-target="tech-philosophy"><span>01</span>Technique Philosophy</button>
+        <button class="toc-link" data-target="tech-neutral-basics"><span>02</span>Neutral: Basics & Hand Fighting</button>
+        <button class="toc-link" data-target="tech-neutral-clearing"><span>03</span>Neutral: Clearing Ties</button>
+        <button class="toc-link" data-target="tech-neutral-controlling"><span>04</span>Neutral: Controlling Ties</button>
+        <button class="toc-link" data-target="tech-neutral-offense"><span>05</span>Neutral: Offense</button>
+        <button class="toc-link" data-target="tech-neutral-defense"><span>06</span>Neutral: Defense</button>
+        <button class="toc-link" data-target="tech-top-breakdowns"><span>07</span>Top: Breakdowns</button>
+        <button class="toc-link" data-target="tech-top-turns"><span>08</span>Top: Turns</button>
+        <button class="toc-link" data-target="tech-top-pinning"><span>09</span>Top: Pinning & Defense</button>
+        <button class="toc-link" data-target="tech-bottom-base"><span>10</span>Bottom: Base & Escapes</button>
+        <button class="toc-link" data-target="tech-bottom-turndefense"><span>11</span>Bottom: Turn Defense</button>
+        <button class="toc-link" data-target="tech-bottom-offback"><span>12</span>Bottom: Fighting Off Back</button>
+        <button class="toc-link" data-target="tech-bottom-other"><span>13</span>Bottom: Other Technique</button>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <div id="techSearchResults" class="search-results"></div>
+
+      <article class="handbook-section active" id="tech-philosophy" data-index="0">
+        <div class="section-number">01</div>
+        <h2>Technique Philosophy</h2>
+        <div class="section-body">
+<p><strong>1) Be great at a few things rather than average (or worse) at a lot of things.</strong></p>
+<blockquote><a href="https://coachesinsider.com/wrestling/teach-a-lot-of-the-little-with-brian-smith-univ-of-missouri/" target="_blank" rel="noopener">&ldquo;Teach a lot of the Little.&rdquo;</a> &mdash; &ldquo;Focus on a few things and do it well&hellip;Develop an identity and this is what we are going to be good at. If you&rsquo;re a team that gets that identity, it grows confidence in your team.&rdquo;</blockquote>
+<p>Our identity will be the priorities in this document. It&rsquo;s based on what works at the highest levels. For example, single legs, snapdowns, and re-attacks/shot defense are by far the most common ways girls score at state, national, and senior-level events.</p>
+<p><strong>80/20 principle:</strong> 80% of our technique success comes from mastering 20% of wrestling skills.</p>
+<blockquote>&ldquo;If you can&rsquo;t keep me off your left leg, you can&rsquo;t beat me. Period. I don&rsquo;t care how bad you want it.&rdquo; &mdash; John Smith</blockquote>
+<p><strong>2) Master the basic skills.</strong></p>
+<p><a href="https://coachesinsider.com/wrestling/fundamentals-create-the-highlights-with-brian-smith-univ-of-missouri/" target="_blank" rel="noopener">Fundamentals Create Highlights</a> &mdash; Amit Elor and Carley Ceshker are perfect examples of this.</p>
+<blockquote>&ldquo;Why do you think I&rsquo;m the best player in the world? Because I never ever get bored with the basics.&rdquo; &mdash; Kobe Bryant</blockquote>
+<p>We don&rsquo;t have to &ldquo;go back to the basics&rdquo; because we don&rsquo;t stop doing them. Practices look pretty consistent each week &mdash; we work and develop common positions.</p>
+<blockquote>&ldquo;I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.&rdquo; &mdash; Bruce Lee</blockquote>
+<p><strong>3) Score points and have fun.</strong></p>
+<h3>Neutral Priorities</h3>
+<ul>
+<li>Find your tie and control it</li>
+<li>Attack and score with your primary offense (single or snapdown for most)</li>
+<li>Have elite defense and re-attack &mdash; refuse to be taken down</li>
+<li>Be dangerous by having a throw (headlock or honey badger for most)</li>
+<li>If you get underneath her, get out quickly</li>
+</ul>
+<h3>Top Priorities</h3>
+<ul>
+<li>Be a hammer and run a half or bar</li>
+<li>Secure a wrist and have hip pressure at the same time</li>
+<li>Put her weight on her hands</li>
+</ul>
+<p><strong>Being a hammer means:</strong></p>
+<ul>
+<li>Run everything hard</li>
+<li>Keep breaking her down until she does not want to get up again</li>
+<li>We are not shy about picking top because we have the mindset that we will pin her</li>
+</ul>
+<h3>Bottom Priorities</h3>
+<ul>
+<li>Keep wrists clear</li>
+<li>Keep weight off our hands and have it back onto our legs/hips instead</li>
+<li>Find one point</li>
+<li>Keep the match going by staying off our back</li>
+</ul>
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-neutral-basics" data-index="1">
+        <div class="section-number">02</div>
+        <h2>Neutral Technique — Basics & Hand Fighting Keys</h2>
+        <div class="section-body">
+<ul>
+<li>Basics: <a href="https://drive.google.com/file/d/1eWbR4VTJABLQqkZ9xXa3JJcGkj7Lv6BP/view?usp=drive_link" target="_blank" rel="noopener">Stance</a>, <a href="https://drive.google.com/file/d/1hGfdSciY0lUMkxTO8YlhnNqpS7dluAc0/view" target="_blank" rel="noopener">Stance 2</a>, Meeting Pressure/Forward Motion</li>
+<li>Hand Fighting Keys: <a href="https://drive.google.com/file/d/1JnCDnaV5o_r-xfhTkzgccftPAblKTF5K/view" target="_blank" rel="noopener">Head/Hands Position</a>, <a href="https://drive.google.com/file/d/1cWPChZlbO_Ve71IU2TgKSnrJxNZw4_bv/view" target="_blank" rel="noopener">Push/Pull/Moving Her</a>, <a href="https://drive.google.com/file/d/1Sxjo1j-ACsxmg_gFcV1eDF-TsP33Yd8p/view" target="_blank" rel="noopener">Making Her React to Us</a></li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-neutral-clearing" data-index="2">
+        <div class="section-number">03</div>
+        <h2>Neutral Technique — Clearing Ties</h2>
+        <div class="section-body">
+<ul>
+<li>Collar Tie to Our Offense
+<ul>
+<li><a href="https://drive.google.com/file/d/1Kms5Ws6N0CbYPSBDztCjsJ5tJgcsxVmT/view" target="_blank" rel="noopener">Elbow Off</a> - <a href="https://drive.google.com/file/d/1xZX5hExtsbfl5HMGfqccmJ2g_QjptN9k/view" target="_blank" rel="noopener">Hi-Crotch/Double</a>, <a href="https://drive.google.com/file/d/18UuhuVm3RgcaSWaalEh7SaE3O5LD-T7b/view?usp=drive_link" target="_blank" rel="noopener">Single</a></li>
+<li><a href="https://drive.google.com/file/d/1fsFqk77Rkud59S1J1ILAmphNG5-IoHjd/view?usp=drive_link" target="_blank" rel="noopener">Overtie (lead leg side)</a> - <a href="https://drive.google.com/file/d/1PGw3KKFutkK_1SiP59AC6ZGHN7dMIQz0/view?usp=drive_link" target="_blank" rel="noopener">Single/Hi-Single</a>, <a href="https://drive.google.com/file/d/1PGw3KKFutkK_1SiP59AC6ZGHN7dMIQz0/view?usp=drive_link" target="_blank" rel="noopener">Slide By</a>, <a href="https://drive.google.com/file/d/1BztAh8azo6HKPWHrWOHNMJE1xIHk5WZl/view?usp=drive_link" target="_blank" rel="noopener">Wrist Snap</a></li>
+</ul>
+</li>
+<li>Clear Collar Tie
+<ul>
+<li><a href="https://drive.google.com/file/d/1BK1sL8K6sZP83ayoaVQQqog656AUfdxb/view?usp=drive_link" target="_blank" rel="noopener">Shoulder Shrug</a>, <a href="https://drive.google.com/file/d/1wilE5Tmc4lU6yjhGd00CsQht_xW-TzuR/view?usp=drive_link" target="_blank" rel="noopener">Push it Off</a>, <a href="https://drive.google.com/file/d/1k0EqbTv_4q2W_EXU0EQe3odQArc2PLKn/view?usp=drive_link" target="_blank" rel="noopener">Snap</a>, <a href="https://drive.google.com/file/d/18uzO8ZosbHmV0S7dwhf1UfIxSa34Rxzy/view?usp=drive_link" target="_blank" rel="noopener">Inside Tie</a>, <a href="https://drive.google.com/file/d/1ZoQFJ5AhJtMR2HGb-B9adSH2BSl57uR6/view?usp=drive_link" target="_blank" rel="noopener">Underhook</a>, <a href="https://drive.google.com/file/d/14GOvrzHpS-Tjuwfa372-ci_mBuJGU_sQ/view?usp=drive_link" target="_blank" rel="noopener">Clamp and Pull</a>, Peel to Russian, Snake</li>
+</ul>
+</li>
+<li>Clear Underhook
+<ul>
+<li><a href="https://drive.google.com/file/d/12ZfiHl_j95IBNFpRW7BAtpI4vmh3twUL/view?usp=drive_link" target="_blank" rel="noopener">Don’t Let it In</a>, <a href="https://drive.google.com/file/d/1_mCPAzurz5jt2YUz0BJ0AspZvI-LvkVm/view?usp=drive_link" target="_blank" rel="noopener">Inside Post and Pummel</a>, <a href="https://drive.google.com/file/d/1S7L9DQeQ9fQBJ4f7EhZOU5fIoNn2m6Ng/view?usp=sharing" target="_blank" rel="noopener">Immediate Pummel to Shot</a>, <a href="https://drive.google.com/file/d/1dBU10wKvM-893T5nNy4Pv8wPaMUNROlL/view?usp=drive_link" target="_blank" rel="noopener">High Single</a>, <a href="https://drive.google.com/file/d/1xUPpNOTh9Q86rmFrcCrQIvJi807cQBim/view?usp=drive_link" target="_blank" rel="noopener">Catch to</a> <a href="https://drive.google.com/file/d/1xUPpNOTh9Q86rmFrcCrQIvJi807cQBim/view?usp=drive_link" target="_blank" rel="noopener">Front 2 on 1</a></li>
+<li>Key: Unless you have an overhook throw, clear the underhook.</li>
+</ul>
+</li>
+<li>Clear Russian
+<ul>
+<li><a href="https://drive.google.com/file/d/1xUPpNOTh9Q86rmFrcCrQIvJi807cQBim/view?usp=drive_link" target="_blank" rel="noopener">High Hand</a>, <a href="https://drive.google.com/file/d/1O0RzluLtsJmu-pDvnEZ1BOOhGHqWDk00/view?usp=drive_link" target="_blank" rel="noopener">Clear to Underhook</a>, <a href="https://drive.google.com/file/d/15FVzleIl6etB6F6WkaqeFnpWBTEI_3HV/view?usp=drive_link" target="_blank" rel="noopener">Single Leg</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-neutral-controlling" data-index="3">
+        <div class="section-number">04</div>
+        <h2>Neutral Technique — Controlling Our Ties</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/1sC5N3y1jls_eYzCkNprIO1L7t1pYFZtQ/view?usp=sharing" target="_blank" rel="noopener">Find Your Trigger</a> — <a href="https://drive.google.com/file/d/1gsEH5-OLZHVXibQ35ucZNDC41QKBoUWy/view?usp=sharing" target="_blank" rel="noopener">Wrist and Handing Fighting to Front 2 on 1</a></li>
+<li><a href="https://drive.google.com/file/d/1qSqIKTJnoQgisVLIdN1_aBEsnJmzi4II/view?usp=drive_link" target="_blank" rel="noopener">Stringing Together/Getting Her to React</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1qSqIKTJnoQgisVLIdN1_aBEsnJmzi4II/view?usp=drive_link" target="_blank" rel="noopener">Offer Own Wrist</a>, <a href="https://drive.google.com/file/d/1nlfDD81hk5gIGbV6NbEV4jPJKVWSQ40p/view?usp=drive_link" target="_blank" rel="noopener">Transition to Russian</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1vMgwL42Byt7dIvT58zssX7imalB61gnT/view" target="_blank" rel="noopener">Elbow Bind</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1omELn-Ab28N6F-ITJrw-ZerHu_rVcSZ_/view?usp=drive_link" target="_blank" rel="noopener">Stringing Together/Getting Her to React</a> — <a href="https://drive.google.com/file/d/1heHi68h-7TW3dsBuI-eT_nHqk-Ks83HW/view?usp=drive_link" target="_blank" rel="noopener">Double/Hi-Crotch</a>, <a href="https://drive.google.com/file/d/1infFHLjZfS3ulE7RK2aO2HHHZe0Qf3X-/view?usp=drive_link" target="_blank" rel="noopener">Single</a></li>
+<li><a href="https://drive.google.com/file/d/1lCFYLJV3LXIXNdRfIei8ptmtmmB8oJVZ/view?usp=drive_link" target="_blank" rel="noopener">Changing Speeds</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1p0kST98sAWvLadcGEC0rYl40-236CzPp/view" target="_blank" rel="noopener">Inside Tie</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1yDqxtAag_PQDTQ8fa8nIb_eAyADjs3vs/view" target="_blank" rel="noopener">Initiating Inside Tie</a></li>
+<li><a href="https://drive.google.com/file/d/159LU3L75VN0FBf_Nb7y8RkSR1aSXCEKI/view?usp=drive_link" target="_blank" rel="noopener">Collar Tie</a></li>
+<li><a href="https://drive.google.com/file/d/1L10hWMgOlNC-_crxQZmXShNFayKQQKWg/view" target="_blank" rel="noopener">Fakes</a></li>
+</ul>
+</li>
+<li>Russian
+<ul>
+<li><a href="https://drive.google.com/file/d/1g_hiHOrFW5FQcrNpL2WZrOi7MiK_qfRG/view?usp=drive_link" target="_blank" rel="noopener">Elbow Bind and Wrist/Front 2 on 1</a></li>
+<li><a href="https://drive.google.com/file/d/1k3YvjRQnZVp5JJTOT5VdFQozkIjyihgd/view?usp=drive_link" target="_blank" rel="noopener">Front 2 on 1</a></li>
+<li><a href="https://drive.google.com/file/d/1vdnljdsjSvM8sflMHfoz8J0s9YK8K9iJ/view?usp=drive_link" target="_blank" rel="noopener">Single and Re-Pull to Single</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1AOOVtLM7tSToXQWMrNjOklvzn_tDNJ4W/view?usp=drive_link" target="_blank" rel="noopener">She Grabs Our Wrist</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1D4hnpStwexisGui5B1L9mCaz4bg05ePL/view?usp=drive_link" target="_blank" rel="noopener">Stringing Set Ups Together/Getting Her to React</a></li>
+<li><a href="https://drive.google.com/file/d/1ya8H83IT84RtYkk0BTeDa0sVwzqgqOkC/view?usp=drive_link" target="_blank" rel="noopener">Switching Sides</a> — <a href="https://drive.google.com/file/d/1vdnljdsjSvM8sflMHfoz8J0s9YK8K9iJ/view?usp=drive_link" target="_blank" rel="noopener">Single (lead leg side)</a>, <a href="https://drive.google.com/file/d/1vdnljdsjSvM8sflMHfoz8J0s9YK8K9iJ/view?usp=drive_link" target="_blank" rel="noopener">Double/Hi-Crotch (trail leg side)</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1Pq3qTqHuiMUJCyaogKtCpFZN4hBjiR3T/view?usp=drive_link" target="_blank" rel="noopener">She Holds Our Wrist</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1CAUly-I9RmAZJyv9GatxNOm3UJ3AWC1g/view?usp=sharing" target="_blank" rel="noopener">Hi-Crotch/Double/Knee Pull</a>, <a href="https://drive.google.com/file/d/1JGEz9j_t6otHLugMeS2CK7tEOq7m55bD/view?usp=drive_link" target="_blank" rel="noopener">Drag</a>, <a href="https://drive.google.com/file/d/1H_uCpY24QZlfSjA1odjGFoENIoJyTBTT/view?usp=drive_link" target="_blank" rel="noopener">Duck Under</a>, <a href="https://drive.google.com/file/d/14ROy5OcVD9JnKlMLfUT7oQINEcZLp1yQ/view?usp=drive_link" target="_blank" rel="noopener">Misdirection</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-neutral-offense" data-index="4">
+        <div class="section-number">05</div>
+        <h2>Neutral Technique — Offense</h2>
+        <div class="section-body">
+<p>We are primarily looking for a single (sweep or hi single) or a snap. We don’t have to force offense shots, and getting underneath her. A 0-0 score in the first period is okay, especially since we are hammers on top.</p>
+<ul>
+<li><a href="https://drive.google.com/file/d/10-sxlakx1Rb5pp0_TvhXNGorUJcJqsno/view?usp=sharing" target="_blank" rel="noopener">Shot Position</a>
+<ul>
+<li>Single Leg — <a href="https://drive.google.com/file/d/1frNrKC8i5fZeGQ4RPysKc8hNhPY2fgNK/view?usp=sharing" target="_blank" rel="noopener">Sweep Single</a>, <a href="https://drive.google.com/file/d/1xxbCYAueTZENBn9jiZefkYAuNaiMUjVn/view?usp=drive_link" target="_blank" rel="noopener">Knee Pull</a></li>
+<li><a href="https://drive.google.com/file/d/1MjnZRl4ruKTNM6cRwUGaSaDIxP4Poqxh/view?usp=drive_link" target="_blank" rel="noopener">Run the Corner</a>
+<ul>
+<li>Table the Leg, Nearside table, <a href="https://drive.google.com/file/d/1rQRHF8M9H-kLXFoItEHHrOIK3F7IlGZD/view?usp=drive_link" target="_blank" rel="noopener">Reach Under</a></li>
+<li><a href="https://drive.google.com/file/d/1zldn_vbAEqyiWFHVEtdJ1fBHQ-i0l8kY/view?usp=drive_link" target="_blank" rel="noopener">Chase the Other Leg</a>, <a href="https://drive.google.com/file/d/1aRUlwom3KUySTQDGiIu0OUgvPcY6bqN-/view?usp=drive_link" target="_blank" rel="noopener">Knee Slide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1zldn_vbAEqyiWFHVEtdJ1fBHQ-i0l8kY/view?usp=drive_link" target="_blank" rel="noopener">Let Go and Restart</a>
+<ul>
+<li>Key: If you’re stuck on the leg and cannot finish, let go and get back to your feet.</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1pETQvtluOlEbGwqih0Plpb0M9wbxGpDP/view?usp=drive_link" target="_blank" rel="noopener">High Single</a>, <a href="https://drive.google.com/file/d/128Wl2rSUUdcbdcqFnrxWEdeZ0i9UTWPb/view?usp=drive_link" target="_blank" rel="noopener">High Single 2</a> — <a href="https://drive.google.com/file/d/1t1_XgsuxFJSReoQ6XmZX5awdAQI3E_wx/view?usp=sharing" target="_blank" rel="noopener">Dump</a>, <a href="https://drive.google.com/file/d/1t1_XgsuxFJSReoQ6XmZX5awdAQI3E_wx/view?usp=sharing" target="_blank" rel="noopener">Heel Trip</a></li>
+<li><a href="https://drive.google.com/file/d/1Du5oFPc4hl5YoNimi7d5J0Du7JIMIVGr/view?usp=drive_link" target="_blank" rel="noopener">Snapdown</a>, <a href="https://drive.google.com/file/d/13MOwuvpGZRmZpqmgZa4r2b2st_fKy97f/view?usp=drive_link" target="_blank" rel="noopener">Football Hold</a>
+<ul>
+<li>Double Meat Hooks — Drag, Fake, Bounce</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1vs1rovUuYTEeXUmSFgZ55aLydSqeYQVm/view?usp=drive_link" target="_blank" rel="noopener">Front Head Position</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1ksg3330BRrGq7J1hCK276s0k8GFobx2l/view?usp=drive_link" target="_blank" rel="noopener">Chin and Chase the Leg</a>, <a href="https://drive.google.com/file/d/1aH5urv5BqCgLAbFSUu2T2SG8KiyJPffX/view?usp=drive_link" target="_blank" rel="noopener">Redirection</a>, <a href="https://drive.google.com/file/d/1vVgumTj9wJ-TPqNISBIweBjzl-ODgAyz/view?usp=sharing" target="_blank" rel="noopener">Bounce and Chase the Leg</a>, <a href="https://drive.google.com/file/d/1aKprOQuqAm8-59EiqOqNPV0HI6Pqe1Rp/view?usp=drive_link" target="_blank" rel="noopener">Honey Badger</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1vs1rovUuYTEeXUmSFgZ55aLydSqeYQVm/view?usp=drive_link" target="_blank" rel="noopener">Football Hold</a></li>
+<li><a href="https://drive.google.com/file/d/16CZzSHUYodTndVliXKwvaV-DcjVZXq_o/view?usp=drive_link" target="_blank" rel="noopener">Double Leg</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/1ZqH9kTBWa2nioJ1ZkdPrS8sorBkvR_fz/view?usp=sharing" target="_blank" rel="noopener">Finish</a>, <a href="https://drive.google.com/file/d/1sqLa1l1Lo71Mbz0SYQxaOcYmWCV9XrjE/view?usp=drive_link" target="_blank" rel="noopener">Knee Slide Recovery</a></li>
+</ul>
+</li>
+<li>Throws
+<ul>
+<li><a href="https://drive.google.com/file/d/1OdEwzzm14bxMGhFhuc-mp4DP0CW3Sidk/view?usp=drive_link" target="_blank" rel="noopener">Honey Badger</a>, <a href="https://drive.google.com/file/d/1OdEwzzm14bxMGhFhuc-mp4DP0CW3Sidk/view?usp=drive_link" target="_blank" rel="noopener">Knee Lateral</a></li>
+</ul>
+</li>
+<li>Headlocks: <a href="https://drive.google.com/file/d/1zSKXrnsRjvUabfv_aaApWC_OvwO0vOxT/view?usp=drive_link" target="_blank" rel="noopener">Normal</a>, <a href="https://drive.google.com/file/d/1zSKXrnsRjvUabfv_aaApWC_OvwO0vOxT/view?usp=drive_link" target="_blank" rel="noopener">Russian</a>, <a href="https://drive.google.com/file/d/1yzTTaVmHiyrxFfxITvpP0ygbQdAwuO9J/view?usp=sharing" target="_blank" rel="noopener">Pinch</a>, <a href="https://drive.google.com/file/d/1LWU8E1maTymnIcS0630TuITWKi8cwl2m/view" target="_blank" rel="noopener">Pinch to Normal</a></li>
+<li>Russian
+<ul>
+<li><a href="https://drive.google.com/file/d/12TSU8zTzG89YebTXLz6lBRqZFIo_F7do/view?usp=sharing" target="_blank" rel="noopener">Jab</a>, <a href="https://drive.google.com/file/d/12TSU8zTzG89YebTXLz6lBRqZFIo_F7do/view?usp=sharing" target="_blank" rel="noopener">Drag</a>, <a href="https://drive.google.com/file/d/1Ax3Ra_DGLRxHeaVZMw4eiWdqgU9WazUb/view?usp=sharing" target="_blank" rel="noopener">Single</a>, Shoulder Pry</li>
+</ul>
+</li>
+<li>Slide By
+<ul>
+<li>Jax Forrest Slide By</li>
+</ul>
+</li>
+<li>Duck Unders</li>
+<li>Drags</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-neutral-defense" data-index="5">
+        <div class="section-number">06</div>
+        <h2>Neutral Technique — Defense</h2>
+        <div class="section-body">
+<p>The best defense is to keep her off our legs by controlling ties, staying in good position, and a down block to keep her off our legs. If she does get to our legs, Kylie Welker sprawls are our primary defenses.</p>
+<ul>
+<li>Keeping Her Off Legs
+<ul>
+<li><a href="https://drive.google.com/file/d/1gNkJUNNDudmVupcfevhwjWyXjl0fC_Vw/view?usp=sharing" target="_blank" rel="noopener">Down Block/Re-Attack</a>, <a href="https://drive.google.com/file/d/1S1NDjuin9hKcViDYOI-9pWxldu99vguK/view?usp=sharing" target="_blank" rel="noopener">Down Block/Re-Attack 2</a>, <a href="https://drive.google.com/file/d/1uXmg5SPh-BIKjXxpK6hEigfvF_hkVHy0/view?usp=sharing" target="_blank" rel="noopener">Single Counter Attack</a>, Mateah Shoulder Block, <a href="https://drive.google.com/file/d/1Ax3Ra_DGLRxHeaVZMw4eiWdqgU9WazUb/view?usp=sharing" target="_blank" rel="noopener">Head/Hands Defense</a></li>
+<li>Key: We never “Go Behind.” We chase the leg or re-attack.</li>
+</ul>
+</li>
+<li>Snap Down/Front Head
+<ul>
+<li>Meet Pressure
+<ul>
+<li><a href="https://drive.google.com/file/d/1Pvv93-ojxJbgEDzUWrl3WiymJsR8a62H/view" target="_blank" rel="noopener">Control Elbow</a>, <a href="https://drive.google.com/file/d/18lBUHs22i188td6MNyUT_BKU2ECCOquR/view?usp=drive_link" target="_blank" rel="noopener">Two on One</a>, <a href="https://drive.google.com/file/d/1WU9PpaQdpdSivpgIpL5oL6LOU66bVxfO/view?usp=drive_link" target="_blank" rel="noopener">Sucker Drag</a></li>
+</ul>
+</li>
+<li>Double Meet Hooks</li>
+</ul>
+</li>
+<li>Single Leg
+<ul>
+<li><a href="https://drive.google.com/file/d/1G1kQziI9ZAjjxb8sti_pbJqgC3BI5rm_/view?usp=drive_link" target="_blank" rel="noopener">Kylie Sprawl</a>
+<ul>
+<li>Key: Step and swing leg away.</li>
+<li><a href="https://drive.google.com/file/d/1uvkZEa4N4JVTWXPrSr9ZJCWW8H-IR5fG/view" target="_blank" rel="noopener">Leg Off Mat</a>, <a href="https://drive.google.com/file/d/11E7hSrlxZWFJRJ9-Nv3srpRWBo-50v-e/view?usp=drive_link" target="_blank" rel="noopener">Leg High</a>, <a href="https://drive.google.com/file/d/1dREqCuo5HuvUry2a88yu2fzyQYLU0MPC/view?usp=sharing" target="_blank" rel="noopener">Whizzer</a>, <a href="https://drive.google.com/file/d/1I7ujXZMevSI60jpz5KT7XE91_VmpJKcK/view?usp=drive_link" target="_blank" rel="noopener">Whizzer Trick</a></li>
+</ul>
+</li>
+<li>Double
+<ul>
+<li><a href="https://drive.google.com/file/d/1kKLvNraFgrSwaHSZ8ihRAoeSVPm-XwTD/view?usp=drive_link" target="_blank" rel="noopener">Kylie Welker Sprawl</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1dREqCuo5HuvUry2a88yu2fzyQYLU0MPC/view?usp=sharing" target="_blank" rel="noopener">Punch and Cut Corner</a></li>
+<li>After Sprawl
+<ul>
+<li><a href="https://drive.google.com/file/d/1JsrMsWrAm4fXSuY6WmnkNqygECuYHqm5/view?usp=drive_link" target="_blank" rel="noopener">Peel Elbow/Leg Over</a>, Cradle</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1jjaU0G5BdIh-2L-09_NLqF9GAlytKs7Z/view?usp=drive_link" target="_blank" rel="noopener">Crackdown</a>
+<ul>
+<li><a href="https://drive.google.com/file/d/16yUg_RPJO6TQiy16qx-5ZKHbsguDCyiF/view?usp=sharing" target="_blank" rel="noopener">Cradle Fools</a></li>
+<li><a href="https://drive.google.com/file/d/1h_T9dT8oOvyUvuakI5JcGS6ftcq7q1_m/view?usp=drive_link" target="_blank" rel="noopener">Quarter Nelson</a></li>
+<li><a href="https://drive.google.com/file/d/17afyn9sHGZVB9dli2DS8IKAgW5NAIJZW/view" target="_blank" rel="noopener">Headlock Defense</a>
+<ul>
+<li>Key: Drive In and Attack Hi Single</li>
+<li>Headlock Defense on Knees</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-top-breakdowns" data-index="6">
+        <div class="section-number">07</div>
+        <h2>Top Technique — Breakdowns</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/1XQo83m5IPy2PCRyF3qQJOM8rqUozsVSP/view?usp=sharing" target="_blank" rel="noopener">Starting Position</a></li>
+<li>Breakdowns
+<ul>
+<li><a href="https://drive.google.com/file/d/1XQo83m5IPy2PCRyF3qQJOM8rqUozsVSP/view?usp=sharing" target="_blank" rel="noopener">Spiral</a>, <a href="https://drive.google.com/file/d/1ypri0EFcrKdAMFuZV8kt-yjhaC9W5AAq/view?usp=sharing" target="_blank" rel="noopener">Tight Waist/Ankle</a>, <a href="https://drive.google.com/file/d/1QuK0YE-K9l8QlGDPjYC6irE2XnJnce3M/view?usp=sharing" target="_blank" rel="noopener">Chop/Drive and Gather</a>, <a href="https://drive.google.com/file/d/1r3OOhznzm4SsBMI_s2A9S2YEP-W9k3TQ/view?usp=sharing" target="_blank" rel="noopener">Double Thigh Pry</a>, <a href="https://drive.google.com/file/d/1x3kKEM019nDbK8wn88eODp7ucK6WofxJ/view?usp=sharing" target="_blank" rel="noopener">Far Knee/Far Ankle</a></li>
+<li><a href="https://drive.google.com/file/d/106ndBtzH2TY0zthevlO30YqEjCnHqe_8/view?usp=sharing" target="_blank" rel="noopener">Keep Her Flat</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-top-turns" data-index="7">
+        <div class="section-number">08</div>
+        <h2>Top Technique — Turns</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/106ndBtzH2TY0zthevlO30YqEjCnHqe_8/view?usp=sharing" target="_blank" rel="noopener">Half</a>
+<ul>
+<li>Key: <a href="https://drive.google.com/file/d/1W0sLcZJeH8qljsk8JlePc3OTml2Z1KZU/view?usp=sharing" target="_blank" rel="noopener">Put your chest over your own hand.</a></li>
+<li><a href="https://drive.google.com/file/d/1gn8ccYFYSVR6wXYP9IGwG2c14LaSM007/view?usp=sharing" target="_blank" rel="noopener">Reload</a>, <a href="https://drive.google.com/file/d/1yK7zmhpfi7QxlLMze3HpZkVRfSwnSc9D/view?usp=sharing" target="_blank" rel="noopener">Straight Over</a></li>
+</ul>
+</li>
+<li>Power Half</li>
+<li>Bar
+<ul>
+<li><a href="https://drive.google.com/file/d/1NnHy0F4CkNPo2YZHOdyPaiYGX68a-wOC/view?usp=drive_link" target="_blank" rel="noopener">Getting the Bar</a>, Bar Run Around Head, <a href="https://drive.google.com/file/d/1wYMvvclW3e-gDxo7TGldYzbl1nKfRFbZ/view?usp=drive_link" target="_blank" rel="noopener">Bar/Wrist with Elbow Down</a>, <a href="https://drive.google.com/file/d/11T6lUypL3ZtL4Uxn4KCCVZVeilew5CJd/view" target="_blank" rel="noopener">Bar/Half</a>, <a href="https://drive.google.com/file/d/1W_Jjkp6F-75oZoRvgOP7aoTDy3JiSSzL/view" target="_blank" rel="noopener">Circle</a> <a href="https://drive.google.com/file/d/1W_Jjkp6F-75oZoRvgOP7aoTDy3JiSSzL/view" target="_blank" rel="noopener">Around Head</a></li>
+<li>Key: Run hard around her head. Make constant adjustments and tighten it as needed.</li>
+<li><a href="https://drive.google.com/file/d/1uLkCc45e9JSHargEGg8sdwKpj3Fz5CKf/view?usp=sharing" target="_blank" rel="noopener">Assassin</a></li>
+<li><a href="https://drive.google.com/file/d/1ogx_deSve7FCW3_JsI31iMQmMTclzGog/view?usp=sharing" target="_blank" rel="noopener">¾ Nelson</a>, <a href="https://drive.google.com/file/d/1ogx_deSve7FCW3_JsI31iMQmMTclzGog/view?usp=drive_link" target="_blank" rel="noopener">¾ Nelson 2</a></li>
+<li><a href="https://drive.google.com/file/d/1DT7ZmJYjkz3pHfUcc9cJOOBXm2jCIDE0/view?usp=sharing" target="_blank" rel="noopener">Barbed Wire</a></li>
+<li><a href="https://drive.google.com/file/d/1-J4Cqu7dv4cGL0Nu2g4bGgzzVlWeKmoa/view?usp=sharing" target="_blank" rel="noopener">Crossface Cradle</a>, Face Headlock</li>
+</ul>
+</li>
+<li>Hammer Series
+<ul>
+<li><a href="https://drive.google.com/file/d/1_erzHYdOUxSmeYO2Wac3tljDt7dMxCsn/view?usp=drive_link" target="_blank" rel="noopener">Head Scoop</a>, <a href="https://drive.google.com/file/d/1EFfwwMpmA9Z4iSlK9c6elTSaDfSTLcCL/view?usp=drive_link" target="_blank" rel="noopener">Farmer</a>, Knee Pry</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-top-pinning" data-index="8">
+        <div class="section-number">09</div>
+        <h2>Top Technique — Pinning & Defense</h2>
+        <div class="section-body">
+<ul>
+<li>How To Pin
+<ul>
+<li>Keys: Slow it down and take your time to make sure it’s tight. Keep your chest on her chest.</li>
+<li>Riding Keys
+<ul>
+<li>Behind the Hips/Arms, Wrist Control, <a href="https://drive.google.com/file/d/1-raKYcJigJPXW97Jp7LOrFnV7VDaDh_n/view?usp=drive_link" target="_blank" rel="noopener">Cross Wrist Ride</a></li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1tZMrXai6vu9ivBTkvQSY9YGgdzMBcTr-/view?usp=sharing" target="_blank" rel="noopener">Tilt</a></li>
+</ul>
+</li>
+<li>Defense
+<ul>
+<li><a href="https://drive.google.com/file/d/1CcEmUQjziw6AILsYcGzIwhHN2yNOG8nU/view?usp=sharing" target="_blank" rel="noopener">Mat Return</a>, <a href="https://drive.google.com/file/d/1sjqM4fIxBRAVivRMIbsbdKPRA4hUJytx/view?usp=sharing" target="_blank" rel="noopener">Switch Defense</a>, <a href="https://drive.google.com/file/d/1ip2Lqw-5T06-1edYtNzMXV7VbKC1MtVF/view?usp=sharing" target="_blank" rel="noopener">Roll Defense</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-bottom-base" data-index="9">
+        <div class="section-number">10</div>
+        <h2>Bottom Technique — Base & Escapes</h2>
+        <div class="section-body">
+<ul>
+<li>On Base
+<ul>
+<li><a href="https://drive.google.com/file/d/1jv42ROPoc9njlGpGt9HiVEO18ZqcZ5CP/view?usp=sharing" target="_blank" rel="noopener">Starting Position</a></li>
+<li><a href="https://drive.google.com/file/d/1POfWGUaTps5naMa38k61tCyYZw7ExD6e/view?usp=drive_link" target="_blank" rel="noopener">Seal</a></li>
+<li><a href="https://drive.google.com/file/d/1u0Z5qCbS9Qd-AUfoWZX3zsQVs-ttTNa5/view?usp=drive_link" target="_blank" rel="noopener">Initial Position</a>
+<ul>
+<li>Key: Seal during or before turning.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>From the Mat
+<ul>
+<li><a href="https://drive.google.com/file/d/1aRUlwom3KUySTQDGiIu0OUgvPcY6bqN-/view?usp=drive_link" target="_blank" rel="noopener">Knee Slide</a>, <a href="https://drive.google.com/file/d/1lVlPZyY7wL-KgIsx1vXdDD4IozSoa99D/view?usp=drive_link" target="_blank" rel="noopener">Pop Straight Up</a>, <a href="https://drive.google.com/file/d/1975HO1A5ScZ7G65UseYzFbsH7-kJlcwJ/view?usp=drive_link" target="_blank" rel="noopener">Off Butt</a>, <a href="https://drive.google.com/file/d/18JV44y_KwbStJkg2F02SzsID08R4-DG8/view?usp=drive_link" target="_blank" rel="noopener">Tripod</a>, Knee Pound</li>
+</ul>
+</li>
+<li>From Feet
+<ul>
+<li><a href="https://drive.google.com/file/d/1u0Z5qCbS9Qd-AUfoWZX3zsQVs-ttTNa5/view?usp=drive_link" target="_blank" rel="noopener">Positioning</a>
+<ul>
+<li>Key: Stagger your feet and hold your ground.</li>
+</ul>
+</li>
+<li><a href="https://drive.google.com/file/d/1dcpIbuNSSQ3E7tBTBbA7rW3TG20Fo299/view?usp=drive_link" target="_blank" rel="noopener">Shoulder Roll</a>
+<ul>
+<li>Key: If her hands get locked, that means your seal wasn’t good enough.</li>
+</ul>
+</li>
+<li>Others: <a href="https://drive.google.com/file/d/1TeQZOma3uExCmTuU7OfdiOHtjuLvk-fE/view?usp=drive_link" target="_blank" rel="noopener">Pop Hips/Double Seal</a>, <a href="https://drive.google.com/file/d/16KY5JxPCqclQ3EcK87dVU7jJtlmG6kmf/view?usp=drive_link" target="_blank" rel="noopener">Shoot to Single</a>, <a href="https://drive.google.com/file/d/18jKhHnwluHwOfO3rYL4nsFi0bJbSV_3c/view?usp=drive_link" target="_blank" rel="noopener">Backward Trip</a>, <a href="https://drive.google.com/file/d/1ixNTDxnvpw7VmI98UCt_7I3da03VRskY/view?usp=drive_link" target="_blank" rel="noopener">Forward Trip/Leg</a></li>
+<li><a href="https://drive.google.com/file/d/1ixNTDxnvpw7VmI98UCt_7I3da03VRskY/view?usp=drive_link" target="_blank" rel="noopener">Block</a>, <a href="https://drive.google.com/file/d/18t4ehf3SOoprKdxkvrhJWbYBvAl3gR7P/view?usp=drive_link" target="_blank" rel="noopener">Hi Single</a></li>
+</ul>
+</li>
+<li>On Stomach/Back
+<ul>
+<li><a href="https://drive.google.com/file/d/1YoBSFlpQX_uE1Ka9k9fxgL8vJ0DEg8ru/view?usp=sharing" target="_blank" rel="noopener">Position/Build Base</a>, <a href="https://drive.google.com/file/d/1lPetkrKFCq1e1VKj3zKeZl7MrsY9WDWZ/view?usp=sharing" target="_blank" rel="noopener">Build Base 2</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-bottom-turndefense" data-index="10">
+        <div class="section-number">11</div>
+        <h2>Bottom Technique — Turn Defense</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/1M0Pv2KkFUj3TPkpg4FM5BTBdxjoJKiQk/view?usp=drive_link" target="_blank" rel="noopener">Half</a>, <a href="https://drive.google.com/file/d/1aaTMGXpV84pMaPDwWI2xG_me7-HdOcmn/view?usp=sharing" target="_blank" rel="noopener">Bar</a>, <a href="https://drive.google.com/file/d/14PNS60EdlcREpoqArOtmWb2W4kIea5YA/view?usp=sharing" target="_blank" rel="noopener">Crossface Cradle</a>, <a href="https://drive.google.com/file/d/1AxemAPFwhPxXowk4Qle8zZZKSNsxOlHz/view?usp=sharing" target="_blank" rel="noopener">Nearside Cradle</a>, <a href="https://drive.google.com/file/d/1tiAcNwY2bg93PmST4PRUkXzDlgNIX4pw/view?usp=share_link" target="_blank" rel="noopener">¾ Nelson</a></li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-bottom-offback" data-index="11">
+        <div class="section-number">12</div>
+        <h2>Bottom Technique — Fighting Off Back</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/1h9V_YH-n7yjz0WSUZBuNQG1nNYzTc52s/view?usp=sharing" target="_blank" rel="noopener">Half</a>, <a href="https://drive.google.com/file/d/1J_XQ6UyBbxB-XCYmyFMs3kTvG8qzk7fj/view?usp=sharing" target="_blank" rel="noopener">Headlock</a>, <a href="https://drive.google.com/file/d/1UzBPCiT5IcurOx70STJH3WWc6fxSOlmS/view?usp=sharing" target="_blank" rel="noopener">Cradle</a></li>
+<li><a href="https://drive.google.com/file/d/1EtnxOg4hmoOdZYi8Ikq1dwQm2NMaIq9Q/view?usp=sharing" target="_blank" rel="noopener">Bridge</a>
+<ul>
+<li>Keys: Get your feet on the mat, try to get an arm through, and try to get her weight off you.</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </article>
+      <article class="handbook-section" id="tech-bottom-other" data-index="12">
+        <div class="section-number">13</div>
+        <h2>Bottom Technique — Other Technique</h2>
+        <div class="section-body">
+<ul>
+<li><a href="https://drive.google.com/file/d/1bZGFazb-MDjLc_3ZpPV4Hi5rfagbRonQ/view?usp=sharing" target="_blank" rel="noopener">Quad Pod</a></li>
+<li><a href="https://drive.google.com/file/d/1nY2ztHvuhKBQ0WzBwNcWyZkH6n08YhIX/view?usp=drive_link" target="_blank" rel="noopener">Switch</a></li>
+<li><a href="https://drive.google.com/file/d/1f-PSjdxY8eKPfD3fQAwDD_R_TUyCxGhj/view?usp=sharing" target="_blank" rel="noopener">Crawl Forward</a></li>
+<li><a href="https://drive.google.com/file/d/1daY2RNjKWbr9rJ2PoLZK2_fhF044iCxN/view?usp=drive_link" target="_blank" rel="noopener">Granby/One Point Roll</a></li>
+<li><a href="https://drive.google.com/file/d/1E3-inqQ1Q0YpjXNMqy2yLOhPdWJKYhJ4/view?usp=drive_link" target="_blank" rel="noopener">Peterson Roll</a></li>
+<li><a href="https://drive.google.com/file/d/1cPk6Zgdb4Fv5F2_YHB008FRA-VkRVQMe/view?usp=sharing" target="_blank" rel="noopener">Cutaway/Fight Hands</a></li>
+<li><a href="https://drive.google.com/file/d/1REXi0Ykbf6u-AGbX_MLy6iXYlU7YBiTx/view?usp=sharing" target="_blank" rel="noopener">Clearing Ankle</a></li>
+<li><a href="https://drive.google.com/file/d/18-AxtC4xZFgZFW7ocL4QDv-fq57jls-U/view?usp=sharing" target="_blank" rel="noopener">Landing Safely</a></li>
+</ul>
+
+        </div>
+      </article>
+
+      <div class="pagination">
+        <button id="techPrevButton">← Previous</button>
+        <button id="techNextButton">Next →</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<div style="text-align:center;padding:18px 0 24px;opacity:.5;font-size:.75rem">
+<a href="record-board.html" style="color:inherit;text-decoration:underline">Record Board</a>
+&nbsp;·&nbsp;
+<a href="preseason-presentation.html" style="color:inherit;text-decoration:underline">Preseason Meeting Presentation</a>
+&nbsp;·&nbsp;
+<a href="state-record-board.html" style="color:inherit;text-decoration:underline">State Record Board (old)</a>
+</div>
+
+<script>
+const PASSCODE = "champs";
+const SESSION_KEY = "holmenCoachHubAccess";
+const sections = ['expectations', 'shared', 'new-coach-expectations', 'leadership', 'practice-types', 'feedback', 'improve'];
+const titles = ['Head vs Assistant Coach Expectations', 'Shared Expectations', 'New Coach Expectations', 'Leadership Keys', 'Learning vs. Performance Practice', 'Giving Good Feedback', 'Improve as Coaches'];
+let currentIndex = 0;
+
+const login = document.getElementById("login");
+const app = document.getElementById("app");
+const logout = document.getElementById("logout");
+const form = document.getElementById("loginForm");
+const input = document.getElementById("coach-passcode");
+const error = document.getElementById("error");
+const mainHandbookLayout = document.getElementById("mainHandbookLayout");
+const tocLinks = [...mainHandbookLayout.querySelectorAll(".toc-link")];
+const handbookSections = [...mainHandbookLayout.querySelectorAll(".handbook-section")];
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+const mobileToc = document.getElementById("mobileToc");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+function showApp() {
+  sessionStorage.setItem(SESSION_KEY, "granted");
+  login.style.display = "none";
+  app.style.display = "block";
+  logout.style.display = "inline-flex";
+}
+
+function showLogin() {
+  sessionStorage.removeItem(SESSION_KEY);
+  login.style.display = "grid";
+  app.style.display = "none";
+  logout.style.display = "none";
+  input.value = "";
+  input.focus();
+}
+
+function showSection(index, scroll = true) {
+  currentIndex = Math.max(0, Math.min(index, sections.length - 1));
+  handbookSections.forEach((el, i) => el.classList.toggle("active", i === currentIndex));
+  tocLinks.forEach((el, i) => el.classList.toggle("active", i === currentIndex));
+  mobileToc.value = sections[currentIndex];
+  prevButton.disabled = currentIndex === 0;
+  nextButton.disabled = currentIndex === sections.length - 1;
+  searchResults.style.display = "none";
+  if (scroll) {
+    const headerHeight = document.querySelector(".header").offsetHeight;
+    const layoutTop = document.querySelector(".layout").getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: layoutTop - headerHeight - 20, behavior: "smooth" });
+  }
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (input.value.trim() === PASSCODE) {
+    error.style.display = "none";
+    showApp();
+  } else {
+    error.style.display = "block";
+    input.select();
+  }
+});
+
+logout.addEventListener("click", showLogin);
+tocLinks.forEach((link, index) => link.addEventListener("click", () => showSection(index)));
+mobileToc.addEventListener("change", () => showSection(sections.indexOf(mobileToc.value)));
+prevButton.addEventListener("click", () => showSection(currentIndex - 1));
+nextButton.addEventListener("click", () => showSection(currentIndex + 1));
+
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (q.length < 2) {
+    searchResults.style.display = "none";
+    return;
+  }
+  const matches = handbookSections.map((el, i) => ({
+    index: i,
+    text: el.innerText.toLowerCase()
+  })).filter(item => item.text.includes(q));
+
+  searchResults.innerHTML = matches.length
+    ? `<strong>${matches.length} section${matches.length === 1 ? "" : "s"} found</strong>` +
+      matches.map(m => `<button class="search-result" data-index="${m.index}"><strong>${titles[m.index]}</strong><br>Contains “${searchInput.value}”</button>`).join("")
+    : `<strong>No sections found for “${searchInput.value}”.</strong>`;
+
+  searchResults.style.display = "block";
+  searchResults.querySelectorAll(".search-result").forEach(btn =>
+    btn.addEventListener("click", () => {
+      showSection(Number(btn.dataset.index));
+      searchInput.value = "";
+    })
+  );
+});
+
+if (sessionStorage.getItem(SESSION_KEY) === "granted") showApp();
+showSection(0, false);
+window.scrollTo(0, 0);
+
+
+
+
+(function(){
+  const techSections = ['tech-philosophy', 'tech-neutral-basics', 'tech-neutral-clearing', 'tech-neutral-controlling', 'tech-neutral-offense', 'tech-neutral-defense', 'tech-top-breakdowns', 'tech-top-turns', 'tech-top-pinning', 'tech-bottom-base', 'tech-bottom-turndefense', 'tech-bottom-offback', 'tech-bottom-other'];
+  const techTitles = ['Technique Philosophy', 'Neutral: Basics & Hand Fighting', 'Neutral: Clearing Ties', 'Neutral: Controlling Ties', 'Neutral: Offense', 'Neutral: Defense', 'Top: Breakdowns', 'Top: Turns', 'Top: Pinning & Defense', 'Bottom: Base & Escapes', 'Bottom: Turn Defense', 'Bottom: Fighting Off Back', 'Bottom: Other Technique'];
+  let techIndex = 0;
+  const techLayout = document.getElementById('techLayout');
+  if (!techLayout) return;
+  const techTocLinks = [...techLayout.querySelectorAll('.toc-link')];
+  const techHandbookSections = [...techLayout.querySelectorAll('.handbook-section')];
+  const techPrevButton = document.getElementById('techPrevButton');
+  const techNextButton = document.getElementById('techNextButton');
+  const techMobileToc = document.getElementById('techMobileToc');
+  const techSearchInput = document.getElementById('techSearchInput');
+  const techSearchResults = document.getElementById('techSearchResults');
+
+  function techShowSection(index, scroll = true) {
+    techIndex = Math.max(0, Math.min(index, techSections.length - 1));
+    techHandbookSections.forEach((el, i) => el.classList.toggle('active', i === techIndex));
+    techTocLinks.forEach((el, i) => el.classList.toggle('active', i === techIndex));
+    techMobileToc.value = techSections[techIndex];
+    techPrevButton.disabled = techIndex === 0;
+    techNextButton.disabled = techIndex === techSections.length - 1;
+    techSearchResults.style.display = 'none';
+    if (scroll) {
+      const headerHeight = document.querySelector('.header').offsetHeight;
+      const layoutTop = techLayout.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: layoutTop - headerHeight - 20, behavior: 'smooth' });
+    }
+  }
+
+  techTocLinks.forEach((link, index) => link.addEventListener('click', () => techShowSection(index)));
+  techMobileToc.addEventListener('change', () => techShowSection(techSections.indexOf(techMobileToc.value)));
+  techPrevButton.addEventListener('click', () => techShowSection(techIndex - 1));
+  techNextButton.addEventListener('click', () => techShowSection(techIndex + 1));
+
+  techSearchInput.addEventListener('input', () => {
+    const q = techSearchInput.value.trim().toLowerCase();
+    if (q.length < 2) {
+      techSearchResults.style.display = 'none';
+      return;
+    }
+    const matches = techHandbookSections.map((el, i) => ({
+      index: i,
+      text: el.innerText.toLowerCase()
+    })).filter(item => item.text.includes(q));
+
+    techSearchResults.innerHTML = matches.length
+      ? `<strong>${matches.length} section${matches.length === 1 ? '' : 's'} found</strong>` +
+        matches.map(m => `<button class="search-result" data-index="${m.index}"><strong>${techTitles[m.index]}</strong><br>Contains "${techSearchInput.value}"</button>`).join('')
+      : `<strong>No sections found for "${techSearchInput.value}".</strong>`;
+
+    techSearchResults.style.display = 'block';
+    techSearchResults.querySelectorAll('.search-result').forEach(btn =>
+      btn.addEventListener('click', () => {
+        techShowSection(Number(btn.dataset.index));
+        techSearchInput.value = '';
+      })
+    );
+  });
+
+  techShowSection(0, false);
+})();
+
+</script>
+</body>
+</html>

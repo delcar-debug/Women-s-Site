@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Weekly Updates Archive | Holmen Women’s Wrestling</title>
+<link rel="icon" type="image/png" href="assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#6d1730">
+<style>
+:root {
+  --maroon:#6d1730; --dark:#3e0919; --soft:#f4f4f6; --white:#fff;
+  --ink:#19191d; --muted:#666b73; --border:#e1e2e5;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--soft); }
+a { color:var(--maroon); }
+button,input { font:inherit; }
+.header { height:76px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 24px; position:sticky; top:0; z-index:40; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--maroon); font-weight:900; text-decoration:none; }
+.brand img { width:54px; height:54px; object-fit:contain; }
+.header-actions { display:flex; gap:12px; align-items:center; }
+.link-button,.primary-button { border:0; border-radius:999px; min-height:43px; padding:0 17px; font-weight:850; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+.link-button { background:#fff; color:var(--maroon); border:1px solid #d8bcc5; }
+.primary-button { background:var(--maroon); color:#fff; }
+.login { min-height:calc(100vh - 76px); display:grid; place-items:center; padding:24px; background:linear-gradient(rgba(55,5,20,.91),rgba(55,5,20,.91)),radial-gradient(circle at top right,#a94461,#3d0918 65%); }
+.login-card { width:min(460px,100%); background:#fff; border-radius:25px; padding:34px; text-align:center; box-shadow:0 28px 80px rgba(0,0,0,.3); }
+.login-card img { width:110px; height:110px; object-fit:contain; margin:auto; }
+.login-card h1 { margin:8px 0; font-size:2.5rem; letter-spacing:-.05em; }
+.login-card p { color:var(--muted); line-height:1.55; }
+.login-card input { width:100%; min-height:50px; padding:0 14px; border:1px solid #d4d6da; border-radius:11px; outline:none; margin-top:8px; }
+.login-card input:focus { border-color:var(--maroon); box-shadow:0 0 0 3px rgba(109,23,48,.12); }
+.login-card .primary-button { width:100%; margin-top:14px; }
+.error { display:none; color:#982323; background:#fff0f0; border-radius:10px; margin-top:12px; padding:10px; font-weight:750; }
+.app { display:none; }
+.hero { position:relative; overflow:hidden; background:linear-gradient(135deg,var(--maroon),var(--dark)); color:#fff; padding:45px 28px; }
+.hero-watermark { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; z-index:0; pointer-events:none; overflow:hidden; }
+.hero-watermark img { width:min(700px,70%); opacity:.12; object-fit:contain; transform:translateY(45%);}
+.hero-inner { position:relative; z-index:1; width:min(1240px,100%); margin:auto; display:flex; justify-content:space-between; align-items:end; gap:25px; flex-wrap:wrap; }
+.hero h1 { margin:5px 0 8px; font-size:clamp(2.2rem,4.6vw,3.8rem); letter-spacing:-.055em; }
+.hero p { margin:0; color:#ecd9df; line-height:1.6; max-width:720px; }
+.eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:900; color:#efc8d4; }
+
+.weekly-updates {
+  width:min(1240px,calc(100% - 28px));
+  margin:32px auto 70px;
+}
+.weekly-updates h2 {
+  margin:0 0 14px;
+  font-size:1.65rem;
+  letter-spacing:-.03em;
+}
+.update-card {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px 24px;
+  box-shadow:0 10px 32px rgba(20,15,17,.06);
+  margin-bottom:16px;
+}
+.update-card:last-child { margin-bottom:0; }
+.update-card summary {
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.update-card summary::-webkit-details-marker { display:none; }
+.update-card summary::after {
+  content:"+";
+  font-size:1.3rem;
+  font-weight:900;
+  color:var(--maroon);
+  flex:none;
+  transition:transform .15s ease;
+}
+.update-card[open] summary::after { transform:rotate(45deg); }
+.update-date { text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:850; color:var(--maroon); }
+.update-body { white-space:pre-line; line-height:1.7; color:#2a2a2e; margin-top:14px; }
+.empty-note { color:var(--muted); background:#fff; border:1px solid var(--border); border-radius:16px; padding:20px; }
+
+@media(max-width:620px) {
+  .header { padding:0 13px; }
+  .brand span { display:none; }
+  .header-actions .link-button { display:none; }
+  .hero { padding:34px 18px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html"><img src="assets/images/logo-mark.png" alt="Holmen Women's Wrestling logo"><span>Holmen Women’s Wrestling</span></a>
+  <div class="header-actions">
+    <a class="link-button" href="coach-hub.html">Back to Coach Hub</a>
+    <button id="logout" class="primary-button" style="display:none">Log Out</button>
+  </div>
+</header>
+
+<main>
+<section id="login" class="login">
+  <form id="loginForm" class="login-card">
+    <img src="assets/images/logo.png" alt="Holmen Women's Wrestling logo">
+    <div class="eyebrow" style="color:var(--maroon)">Private coach access</div>
+    <h1>Updates Archive</h1>
+    <p>Enter the coach passcode to view past weekly updates.</p>
+    <label for="passcode" style="display:block;text-align:left;font-weight:850">Coach Passcode</label>
+    <input id="passcode" type="password" required>
+    <button class="primary-button" type="submit">View Archive</button>
+    <div id="error" class="error">That passcode is incorrect.</div>
+  </form>
+</section>
+
+<section id="app" class="app">
+  <div class="hero">
+    <div class="hero-watermark"><img src="assets/images/logo.png" alt=""></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Coach Resources</div>
+        <h1>Weekly Updates Archive</h1>
+        <p>Older weekly updates, kept here once they age off the Team Hub and Coach Hub feeds.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="weekly-updates">
+    <h2>Archived Updates</h2>
+    <details class="update-card">
+      <summary><div class="update-date">Week of December 6, 2026 — Coach Carl</div></summary>
+      <div class="update-body"><strong>Hola todos,</strong>
+
+<strong>🏆 Weekend Recap</strong>
+Every wrestler who competed Friday or Saturday got at least one win! Shout outs to Savannah, Alexis, Violet, Ella, and Payton on their first ever high school wins!
+
+Hoping to get some more new wrestlers on the mat and get wins Friday!
+
+Overall, we did well with a team win Friday and third Saturday. I know it was a quick turnaround, but you all handled it well. It was a great way to get a lot of matches without much travel. Plus, it's not much different than both state tournaments.
+
+If you're frustrated with any results, that's okay. It's all a learning experience. Our practices are also geared mostly towards being our best in February, not over this past weekend.
+
+<strong>🏛️ Pillars</strong>
+Nominate each other for pillars! Parents, you can too: <a href="https://docs.google.com/forms/d/e/1FAIpQLSekt3VhVMqfFiLDu7L0i1TcrzW-ZM2Em4XG8ihFkejPHAXKgA/viewform" target="_blank" rel="noopener">Pillar nomination form</a>
+
+<strong>📌 Notes for Friday</strong>
+• Fans coming to the tournament: admission is cash only.
+• They are asking for a table worker. If anyone would like to volunteer for free admission and food, you're more than welcome.
+
+<strong>🤼 Practice This Week</strong>
+New things in practice this week:
+• More shot offense and ways to score on our feet in general.
+• Series on top, for example transitioning to another turn if the first isn't working.
+• Building awareness of positioning and winning scramble positions.
+
+<strong>📅 Schedule for the Next Two Weeks</strong>
+
+<strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">This Week</strong>
+
+<strong>Mon, Dec 7</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Tue, Dec 8</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Wed, Dec 9</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Dec 10</strong>
+• 3:10–5:30 PM: Practice
+• Santa vs. Grinch and Youth Night (boys event, optional to watch)
+
+<strong>Fri, Dec 11: Waunakee Warrior</strong> (Waunakee Community High School)
+• 11:45 AM: Bus leaves
+• 3:00 PM: Weigh-ins
+• 4:15 PM: Wrestling starts
+• <a href="https://docs.google.com/document/d/1hK3WWI0rnif-vsn-IHco9GfxAzC0eShzSOLZIhnzwzA/edit?tab=t.0" target="_blank" rel="noopener">Waunakee info document</a>
+
+<hr style="border:0;border-top:2px solid #e1e2e5;margin:6px 0 10px"><strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Next Week</strong>
+
+<strong>Mon, Dec 14: MVC Scramble</strong> (La Crosse Logan, Logan High School)
+• 4:00 PM: Bus leaves
+• 5:00 PM: Weigh-ins
+• 6:00 PM: Wrestling starts
+
+<strong>Tue, Dec 15</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Wed, Dec 16</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Dec 17: Senior Night</strong> (home vs. Black River Falls and Kickapoo)
+• 5:00 PM: Weigh-ins
+• 6:00 PM: Duals start
+
+<strong>Fri, Dec 18: Friday Night Fights</strong>
+• 2:45 PM: Bus leaves
+• 4:00 PM: Weigh-ins
+• 5:00 PM: Wrestling starts
+
+Hope you had a great day off and see you tomorrow!
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of November 29, 2026 — Coach Carl</div></summary>
+      <div class="update-body"><strong>Hola Reinas,</strong>
+
+Good work during this short week. We already compete next week!
+
+<strong>🤼 Next Week</strong>
+<strong>Monday:</strong> Home scrimmage with a handful of teams. It's a big combined practice. We lift at 3:00 PM and you're off until the scrimmage starts at 5:30 PM. Wrestlers, if you need to figure out rides, ask teammates or let me know.
+<strong>Friday:</strong> We compete in Mondovi.
+<strong>Saturday:</strong> We're in Melrose.
+Excited to watch you guys compete! Times and info documents are below with the schedule.
+
+<strong>🎯 Upcoming Practice Details</strong>
+Next week, we're adding:
+• <strong>Bottom technique:</strong> building a base, seal and escape, and turn defense. We start the bottom work Monday at the scrimmage.
+• <strong>Neutral:</strong> more detail on our feet, including set-ups, fakes, and creating angles.
+• <strong>Live goes and matches:</strong> more of both, to get ready for our first matches of the season.
+
+Wednesday and Thursday will be all review and drilling so we're ready for Friday and Saturday.
+
+<strong>🙌 Bi-State Volunteering</strong>
+Reminder for parents/guardians to sign up for a Bi-State volunteer role. There are also volunteer positions at the Clash on January 9th.
+<a href="https://script.google.com/a/macros/holmen.k12.wi.us/s/AKfycbwZGg_CIjE0hrH7UJOymYs05lMrIfhxOrjfGpoAnMJJrdWfyHl32Ez9HmDkFLT47Uhn/exec?k=holmenmat27" target="_blank" rel="noopener">Bi-State volunteer sign-up</a>
+
+<strong>📅 Schedule Through the End of Next Week</strong>
+
+<strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Rest of This Week</strong>
+
+<strong>Thu, Nov 26</strong>
+• Happy Thanksgiving!
+
+<strong>Sun, Nov 29</strong>
+• 9:00–11:00 AM: Optional Practice/Open Mat
+
+<hr style="border:0;border-top:2px solid #e1e2e5;margin:6px 0 10px"><strong style="color:#6d1730;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem">Next Week</strong>
+
+<strong>Mon, Nov 30</strong>
+• 3:00–3:30 PM: Lift
+• 5:30–7:30 PM: Scrimmage (Home)
+
+<strong>Tue, Dec 1</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Wed, Dec 2</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Dec 3</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Fri, Dec 4: Mondovi Beef River Brawl</strong> (Mondovi High School)
+• 12:30 PM: Out of school
+• 1:00 PM: Bus leaves
+• 2:45 PM: Weigh-ins
+• 4:00 PM: Wrestling starts
+• <a href="https://drive.google.com/file/d/1tOokhh-OMgWP6H8Kz4a2Y3EEW997E_On/view?usp=sharing" target="_blank" rel="noopener">Mondovi info document</a>
+
+<strong>Sat, Dec 5: GET Tournament</strong> (Melrose-Mindoro High School)
+• 6:45 AM: Bus leaves
+• 8:00 AM: Weigh-ins
+• 9:30 AM: Wrestling starts
+• <a href="https://drive.google.com/file/d/1OnEsSShQu9I6Z6TuUiMkWHy3hqXNEiWC/view?usp=drive_link" target="_blank" rel="noopener">GET Tournament info document</a>
+
+I hope everyone has a great Thanksgiving!
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of November 22, 2026 — Coach Carl</div></summary>
+      <div class="update-body"><strong>We had a great first week!</strong> Here are a few updates, reminders, and a look at what’s coming up over the next two weeks.
+
+<strong>🤼 First Week</strong>
+<strong>Great start!</strong>
+We had a very good, focused week of practice. You guys are practicing like a team that can and wants to win a state title this year!
+
+<strong>Attendance:</strong>
+Attendance dropped off a bit on Thursday. We understand there are legitimate conflicts (theater, New York trips, and others), but please remember our expectation is to schedule what you can around practice and communicate with me when you won't be there.
+
+<strong>Yesterday's practice:</strong>
+I overestimated availability for practice yesterday, which has traditionally been a morning practice. Because of that, I did not take attendance.
+
+<strong>Thank you!</strong>
+A big thank-you to Sarah Lau-Melby for hosting us at GET Fit. It was a blast!
+
+<strong>🙌 Bi-State Volunteering</strong>
+Parents, we need everyone to sign up for a volunteer role at Bi-State!
+
+<strong>Sign up here:</strong>
+<a href="https://script.google.com/a/macros/holmen.k12.wi.us/s/AKfycbwZGg_CIjE0hrH7UJOymYs05lMrIfhxOrjfGpoAnMJJrdWfyHl32Ez9HmDkFLT47Uhn/exec?k=holmenmat27" target="_blank" rel="noopener">Bi-State volunteer sign-up</a>
+
+A few notes:
+• College-aged kids can also earn money by working a table.
+• Wrestlers who are not competing at Bi-State will be automatically assigned a volunteer role.
+• We won't know our full Bi-State lineup until closer to the tournament, so assignments for wrestlers will come later.
+
+Thank you in advance for helping make this tournament a success!
+
+<strong>👕 Store Is Open Again!</strong>
+• The store is open again, with a new Girls Wrestling option in addition to the existing Women's Wrestling shirts.
+• The store closes November 25 at noon.
+• Items will be shipped directly to your home.
+• Shop here: <a href="https://sportsworld.chipply.com/holmenwomenswr26-27-store2" target="_blank" rel="noopener">Team store</a>
+
+<strong>📅 Schedule for the Next Two Weeks</strong>
+• Per request, I've added an optional open mat this Sunday evening at 6:00 PM.
+• I get quite a few schedule questions, so here's a reminder that the complete schedule is always available here: <a href="https://holmenwomenswrestling.com/calendar" target="_blank" rel="noopener">holmenwomenswrestling.com/calendar</a>
+• The weekly schedule in an email is simply a summary of what's already posted on the calendar.
+
+<strong>Week 2</strong>
+
+<strong>Sun, Nov 22</strong>
+• 6:00–7:00 PM: Open Mat (Optional)
+
+<strong>Mon, Nov 23</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Tue, Nov 24</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–6:00 PM: Practice
+• 6:00–8:00 PM: Boys Father/Son Dual
+
+<strong>Wed, Nov 25</strong> (Thanksgiving Break)
+• 9:00–11:00 AM: Optional Practice
+
+<strong>Thu, Nov 26</strong> (Thanksgiving Break)
+• No scheduled practice
+
+<strong>Fri, Nov 27</strong> (Thanksgiving Break)
+• No scheduled practice
+
+<strong>Sun, Nov 29</strong>
+• 9:00–11:00 AM: Optional Practice/Open Mat
+
+<strong>Week 3</strong>
+
+<strong>Mon, Nov 30</strong>
+• 3:00–3:30 PM: Lift
+• 5:30–7:30 PM: Home Scrimmage
+
+<strong>Tue, Dec 1</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Wed, Dec 2</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Dec 3</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Fri, Dec 4</strong>
+• Mondovi Beef River Brawl, Mondovi High School
+
+<strong>Sat, Dec 5</strong>
+• GET Tournament, Melrose-Mindoro High School
+
+Thanks again for a great first week!
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of November 15, 2026 — Coach Carl</div></summary>
+      <div class="update-body"><strong>Happy wrestling season! 🤼‍♀️</strong>
+
+The lock-in was super fun! Congrats to the winning dance team, and we definitely need Ellie to sing “Shallow” for us again.
+
+<strong>Monday</strong>
+We start in the weight room at 3:00. Aaron starts lift right at 3:00, so please be on time. Everyone has an assigned locker and should have an email with the number and combo.
+Right after lift, we’ll head to the far end of the boys’ side of the wrestling room. I’ll have a journal prompt ready. Write your response and be ready for practice by 3:40.
+
+<strong>Tuesday</strong>
+Team pictures with The Studio at 6:30 AM. After school, Kelsie will take more pictures before practice.
+
+<strong>Friday</strong>
+Violet’s mom, Sarah, is leading a class for us at Get Fit (1511 Holmen Dr S, Holmen, WI 54636) starting at 3:30. Park in the back of the building, behind Pizza Corral. Bring neon clothing! If you need a ride, ask a coach or teammate.
+
+See you tomorrow!
+
+<strong>This Week’s Schedule</strong>
+
+<strong>Mon, Nov 16</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: First Day of Practice!
+
+<strong>Tue, Nov 17</strong> (Coach Carl’s Birthday 🎂 I turn 31!)
+• 6:30–7:30 AM: Pictures at The Studio
+• 3:10–5:30 PM: Pictures with Kelsie, then Practice
+
+<strong>Wed, Nov 18</strong>
+• 3:00–3:30 PM: Lift
+• 3:40–5:30 PM: Practice
+
+<strong>Thu, Nov 19</strong>
+• 3:10–5:30 PM: Practice
+
+<strong>Fri, Nov 20</strong>
+• 3:30–5:00 PM: Practice at Get Fit (1511 Holmen Dr S, Holmen, WI 54636). Park in the back, behind Pizza Corral.
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of November 8, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hola team!
+
+I’ve been in NYC reffing a tournament, and Sarah Hildebrandt is here! (If you don’t know that name, look her up.) I start again at 1:00 PM today and hoping I get one of her matches.
+
+This week is a busy one!
+
+<strong>Hydration Testing — Tuesday, 2:45 PM</strong>
+Go to the health room right after school.
+
+<strong>USA Bracketing Account (needed before Tuesday!)</strong>
+Everyone needs a USA Bracketing account so I can add you to the hydration testing roster. If you don’t have one yet, create it before testing at <a href="https://www.usabracketing.com" target="_blank" rel="noopener">www.usabracketing.com</a>.
+
+<strong>Open Mats</strong>
+Monday and Wednesday after school.
+
+<strong>Lock-In — Friday at 7:00 PM!</strong>
+Bring your most ridiculous fits! <a href="https://docs.google.com/document/d/1RnBz_0hWY7xYBN2Sp7DDJm41UZuYjZae/edit?usp=sharing&amp;ouid=105932706263746938182&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">More info here</a>.
+
+The first day of practice is almost here!
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of November 1, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hey team!
+
+<strong>Try Wrestling Clinic — Monday, Nov. 2 at 5:00 PM</strong>
+Bring any friends who might want to try wrestling! A handful of you are already volunteering to help with the kiddos who come in. If anyone else would like to help out, let me know.
+
+<strong>Gear Order Closes Sunday, Nov. 1 at 11:59 PM</strong>
+Get your orders in this weekend if you’d like something:
+<a href="https://sportsworld.chipply.com/holmenwomenswr26-27/?action=viewall" target="_blank" rel="noopener">Order Team Gear</a>
+
+<strong>Open Mats</strong>
+Monday and Wednesday after school, like normal.
+
+Happy Halloween! Be safe and eat candy.
+
+Go World Series Champion Brewers! And Go Pack tonight!
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of October 25, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hola todos,
+
+<strong>Open Mats</strong>
+After school Monday and Wednesday
+
+<strong>Parent/Wrestler Meeting — Monday, Oct. 26 (Tomorrow)</strong>
+
+5:45–6:15 — Optional (FAC Lobby)
+• Complete registration and check physical records
+
+6:15–7:00 — Mandatory if you did not attend the fall meeting (FAC)
+• Mr. Lullof’s Code Meeting
+
+7:00–7:45 — Mandatory (Band Room)
+• Girls wrestling wrestler and parent meeting
+
+Yes, I realize it’s during Game 3 of the World Series. I’ll be quick! I’ll also send out all the info from the meeting afterward.
+
+<strong>SafeSport Training (Seniors)</strong>
+I originally planned to have seniors stay after the meeting to complete SafeSport training for USA Wrestling, but because of the World Series, we won’t be doing that. Seniors, please complete it on your own. I’ll re-send the info to seniors and parents.
+
+<strong>Middle School</strong>
+Middle school starts tomorrow! If you’d like to volunteer at middle school practices, email Coach Eggerichs at <a href="mailto:eggste@holmen.k12.wi.us">eggste@holmen.k12.wi.us</a>.
+
+<strong>Try Wrestling Event — Monday, Nov. 2 at 5:00 PM</strong>
+I already have some volunteers, but more are welcome! The event is open to all kids and high schoolers, so bring any friends who might want to give wrestling a try.
+
+Have a great week, and Go Brewers!
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of October 11, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hola team,
+
+<strong>Open Mats – Monday &amp; Wednesday</strong>
+
+We'll have open mats after school on Monday and Wednesday again this week. Monday's open mat will be shorter than usual because I'm driving the volleyball team to their meet. Wednesday will be normal.
+
+<strong>Upcoming Meetings – October 20 &amp; 26</strong>
+
+We have two important meetings coming up:
+
+Tuesday, October 20: Girls wrestling meeting during advisory. If you have friends who might be interested in trying wrestling, bring them along! This is a great opportunity for them to learn more about the program and ask questions. I'll have treats, too!
+
+Monday, October 26: Parent and wrestler meeting. Code meeting too if needed.
+
+<strong>New Digital Record Board</strong>
+
+The new TV is officially up in the hallway by our wrestling room. I'm hoping to have everything up and running today.
+
+We're getting closer to the season! Looking forward to seeing everyone at open mats and our upcoming meetings.
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of August 16, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hola team,
+Open mat will be at 4:00pm tomorrow (Monday).
+Nothing on Wednesday this week. I'm headed to Maine Tuesday for a few days for a trip.
+Have a great week!
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Open Mat &amp; Cookout Tonight — Coach Carl</div></summary>
+      <div class="update-body">Hola team,
+
+Open mat Wednesday at 6:00pm and the Viking Wrestling Club Cookout tonight.
+
+Hope to see you tonight!
+
+Details:
+As summer winds down, we’re excited to invite you to our 3rd Annual Holmen Wrestling Family Cookout—a great way to wrap up the season and kick off the upcoming wrestling year!
+
+📅 Date: Monday, August 3rd
+🕔 Time: 5:00 PM – 8:00 PM
+📍 Location: 7 Bridges Park (3128 Norse Dr, Holmen, WI 54636)
+
+This year’s cookout is proudly sponsored by Tactacam and will be packed with good food, fun, and a chance to connect with our awesome wrestling community.
+
+What to Expect:
+🍔 Food & drinks
+🌞 Yard games
+🏃 Wiffleball & kickball
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">3rd Annual Holmen Wrestling Family Cookout — Coach Carl</div></summary>
+      <div class="update-body">Hi Holmen Wrestling Families,
+
+As summer winds down, we’re excited to invite you to our 3rd Annual Holmen Wrestling Family Cookout—a great way to wrap up the season and kick off the upcoming wrestling year!
+
+📅 Date: Monday, August 3rd
+🕔 Time: 5:00 PM – 8:00 PM
+📍 Location: 7 Bridges Park (3128 Norse Dr, Holmen, WI 54636)
+
+This year’s cookout is proudly sponsored by Tactacam and will be packed with good food, fun, and a chance to connect with our awesome wrestling community.
+
+What to Expect:
+🍔 Food & drinks
+🌞 Yard games
+🏃 Wiffleball & kickball
+
+Please RSVP by Friday, August 1st so we can plan food accordingly.
+👉 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfe6IKQHz3l29-khpLJL1JCzGIbDvE2ZvO5bVJmM9WTZRPOmA/viewform?usp=header" target="_blank" rel="noopener">RSVP Here</a>
+
+We can’t wait to see everyone there—let’s make this event a huge success and celebrate our amazing wrestling community!!
+
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of July 28, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hey team!
+We have two opportunities this week.
+• Wednesday: 6:00pm open mat
+• Thursday: 6:00pm at Ironworks. Coach Lancaster runs a great practice there!
+Have a great week!
+Coach Carl</div>
+    </details>
+    <details class="update-card">
+      <summary><div class="update-date">Week of July 21, 2026 — Coach Carl</div></summary>
+      <div class="update-body">Hola team,
+
+Shout out again to Ruby for competing at Fargo. You keep working hard and improving. Great to coach you out there!
+
+Team Wisconsin crushed it as always. We had 14 All-Americans and two champs (Madi Peach and Brooke Huffman). It was awesome to be in the corner for lots of Wisconsin girls and I got to be in Madi's corner for most of the tournament, including the semis and finals.
+
+I also get to rub it in to the head officials that I won a protest against them
+
+Schedule this week:
+• Wednesday: Open Mat 6:00 - 7:30pm
+
+Fun Opportunity!
+• We got invited by Coach E and Herky Jerk Ranch to spend a few days there! I will get some dates finalized.
+• We'll do some wrestling, go tubing down the Wolf River, and make Tik Toks with Nellie and Piper, of course. It will be super fun.
+• Coach E offered also to go over how they built their following and give Insta/Tik Tok tips for anyone who wants to try to grow their own.
+• I'll get details out soon and I'm really excited for this!
+
+You're all awesome and hope you're enjoying summer,
+Coach Carl</div>
+    </details>
+  </section>
+</section>
+</main>
+
+<script>
+const PASSCODE = "champs";
+const SESSION_KEY = "holmenCoachHubAccess";
+
+const login = document.getElementById("login");
+const app = document.getElementById("app");
+const logout = document.getElementById("logout");
+const form = document.getElementById("loginForm");
+const input = document.getElementById("passcode");
+const error = document.getElementById("error");
+
+function showApp() {
+  sessionStorage.setItem(SESSION_KEY, "granted");
+  login.style.display = "none";
+  app.style.display = "block";
+  logout.style.display = "inline-flex";
+}
+
+function showLogin() {
+  sessionStorage.removeItem(SESSION_KEY);
+  login.style.display = "grid";
+  app.style.display = "none";
+  logout.style.display = "none";
+  input.value = "";
+  input.focus();
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (input.value.trim() === PASSCODE) {
+    error.style.display = "none";
+    showApp();
+  } else {
+    error.style.display = "block";
+    input.select();
+  }
+});
+
+logout.addEventListener("click", showLogin);
+
+if (sessionStorage.getItem(SESSION_KEY) === "granted") showApp();
+</script>
+</body>
+</html>
