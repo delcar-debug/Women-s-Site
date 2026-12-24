@@ -992,8 +992,8 @@ if (new Date() >= new Date('2026-12-17T00:00:00') && new Date() < new Date('2026
   SLIDES.length = 0;
   SN.forEach(x => SLIDES.push(x));
 }
-// Christmas workout takeover: Tue Dec 22, 2026 (all day), then the normal board returns
-if (new Date() >= new Date('2026-12-22T00:00:00') && new Date() < new Date('2026-12-23T00:00:00')) {
+// Christmas workout takeover: Thu Dec 24, 2026 (all day), then the normal board returns
+if (new Date() >= new Date('2026-12-24T00:00:00') && new Date() < new Date('2026-12-25T00:00:00')) {
   document.documentElement.classList.add('vb-on');
   document.documentElement.classList.add('xmas-on');
   SLIDES.length = 0;
@@ -1409,6 +1409,24 @@ if (qrImg) {
 }
 
 showSlide(current);
+
+// Auto-refresh: every 30 seconds check whether this page changed on the server; if so, reload so the TV picks up edits without anyone touching it.
+(function(){
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  var baseline = null;
+  function check(){
+    fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var sig = t.length + ':' + t.slice(0, 200) + t.slice(-200);
+        if (baseline === null) { baseline = t.length + ':' + t; return; }
+        if (baseline !== t.length + ':' + t) { location.reload(); }
+      })
+      .catch(function(){});
+  }
+  check();
+  setInterval(check, 30000);
+})();
 
 // Auto-refresh so TVs pick up new records/stats without anyone touching the display.
 setTimeout(() => { location.replace(location.pathname + '?r=' + Date.now()); }, 10 * 60 * 1000); // cache-busted so new updates always load
